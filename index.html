@@ -3,1888 +3,641 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Purwanto Abee</title>
+    <title>YouTube Pembelajaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* =========================================================
-           CSS MURNI 100% OFFLINE (TANPA CDN / TANPA INTERNET)
-           ========================================================= */
-        :root {
-            --bg: #0f172a;
-            --surface: #1e293b;
-            --surface-2: #0b1220;
-            --border: #334155;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --primary: #06b6d4;
-            --primary-dark: #0891b2;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #f43f5e;
-            --radius: 12px;
+        body {
+            background-color: #0f0f0f;
+            color: white;
         }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html, body {
-            width: 100%;
-            min-width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
+        .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
         }
-
-        /* Desain Scrollbar Rapi & Modern */
-        ::-webkit-scrollbar {
-            height: 8px;
+        .active-sidebar {
+            background-color: rgba(255, 255, 255, 0.15);
+            font-weight: bold;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
             width: 8px;
         }
-        ::-webkit-scrollbar-track {
-            background: var(--surface-2);
-            border-radius: 999px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 999px;
-            border: 2px solid var(--surface-2);
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-dark);
-        }
-
-        body {
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Header */
-        header {
-            background: rgba(15, 23, 42, 0.95);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            padding: 12px 16px;
-        }
-        .header-inner {
-            max-width: 100%;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .brand-icon {
-            position: relative;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #06b6d4, #2563eb);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 21px;
-            box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55);
-            animation: logoPulse 2.2s infinite ease-in-out, logoFloat 3.2s infinite ease-in-out;
-        }
-        .logo-count {
-            position: absolute;
-            top: -6px;
-            right: -7px;
-            min-width: 20px;
-            height: 20px;
-            padding: 0 5px;
-            border-radius: 999px;
-            background: #10b981;
-            color: #06281e;
-            border: 2px solid #0f172a;
-            font-size: 10px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-            animation: badgeBounce 1.8s infinite ease-in-out;
-        }
-        @keyframes logoPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); }
-            50% { box-shadow: 0 0 0 8px rgba(34, 211, 238, 0); }
-        }
-        @keyframes logoFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-2px) rotate(-4deg); }
-        }
-        @keyframes badgeBounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.12); }
-        }
-        .brand h1 { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.2; }
-        .brand p { font-size: 11px; color: var(--muted); }
-
-        .header-actions { display: flex; gap: 8px; }
-
-        /* Buttons */
-        .btn {
-            border: 1px solid transparent;
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #717171;
             border-radius: 10px;
-            padding: 8px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: opacity 0.2s, background 0.2s;
-            color: #fff;
-            background: var(--surface);
         }
-        .btn:hover { opacity: 0.9; }
-        .btn-primary { background: var(--primary-dark); }
-        .btn-success { background: #059669; }
-        .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
-        .btn-danger { background: rgba(244, 63, 94, 0.15); color: #fda4af; border-color: rgba(244, 63, 94, 0.3); }
-        .btn-sm { padding: 6px 10px; font-size: 12px; }
-
-        /* Main Container */
-        main {
-            max-width: 100%;
-            width: 100%;
-            margin: 0 auto;
-            padding: 16px;
-            flex: 1;
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #sidebar {
+            transition: transform 0.3s ease-in-out, width 0.2s ease-in-out;
             overflow-x: hidden;
         }
-
-        /* 3D Isometric Canvas Offline */
-        .pond-box {
-            position: relative;
-            background: radial-gradient(circle at center, #0e7490 0%, #082f49 100%);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-            height: 220px;
-            margin-bottom: 18px;
+        @media (max-width: 768px) {
+            #sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                width: 240px;
+                z-index: 1000;
+                transform: translateX(-100%);
+                display: block !important;
+                background-color: #0f0f0f;
+            }
+            #sidebar.open {
+                transform: translateX(0);
+            }
+            #sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.6);
+                z-index: 999;
+            }
+            #sidebar-overlay.active {
+                display: block;
+            }
         }
-        #pond-canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-            cursor: grab;
-        }
-        #pond-canvas:active { cursor: grabbing; }
-        .pond-overlay {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            padding: 8px 12px;
-            border-radius: 10px;
-            pointer-events: none;
-        }
-        .pond-overlay strong { font-size: 12px; color: #67e8f9; display: block; }
-        .pond-overlay span { font-size: 11px; color: #cbd5e1; }
-
-        /* Cards & Grid */
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px;
-        }
-        .card h2 {
-            font-size: 15px;
-            margin-bottom: 4px;
-            color: #fff;
-        }
-        .subtitle {
-            font-size: 12px;
-            color: var(--muted);
-            margin-bottom: 14px;
-        }
-
-        .stats-grid {
-            display: none;
-            grid-template-columns: repeat(4, minmax(170px, 1fr));
-            gap: 12px;
-            margin-bottom: 18px;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 6px;
-        }
-        .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-        .stat-val { font-size: 20px; font-weight: 700; color: #fff; }
-        .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-        /* Navigation Tabs */
-        .tabs {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            gap: 8px;
-            margin-bottom: 18px;
-            padding-bottom: 6px;
-            scroll-snap-type: x proximity;
-        }
-        .tab-btn {
-            flex: 0 0 auto;
-            white-space: nowrap;
-            scroll-snap-align: start;
-            padding: 10px 16px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .tab-btn.active {
-            background: var(--primary-dark);
-            border-color: var(--primary);
-            color: #fff;
-        }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-
-        /* Layouts */
-        .grid-2col {
-            display: grid;
-            grid-template-columns: 340px minmax(360px, 1fr);
-            gap: 16px;
-            align-items: start;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 6px;
-        }
-        .mini-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(150px, 1fr));
-            gap: 10px;
-            margin-bottom: 14px;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 6px;
-        }
-        .mini-card {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px;
-        }
-        .mini-card span { font-size: 11px; color: var(--muted); display: block; }
-        .mini-card strong { font-size: 17px; color: #fff; margin-top: 2px; display: block; }
-        .text-cyan { color: #22d3ee !important; }
-        .text-green { color: #34d399 !important; }
-        .text-amber { color: #fbbf24 !important; }
-        .text-rose { color: #fb7185 !important; }
-
-        /* Forms */
-        .form-group { margin-bottom: 12px; }
-        label {
-            display: block;
-            font-size: 12px;
-            color: #cbd5e1;
-            margin-bottom: 4px;
-            font-weight: 500;
-        }
-        input, select {
-            width: 100%;
-            padding: 9px 11px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: #fff;
-            font-size: 13px;
-            outline: none;
-        }
-        input:focus, select:focus { border-color: var(--primary); }
-
-        /* Recommendation Box & Badge */
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-        .badge-ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-        .badge-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-        .badge-danger { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
-
-        .rekom-box {
-            background: rgba(8, 145, 178, 0.12);
-            border: 1px solid rgba(6, 182, 212, 0.35);
-            border-radius: 10px;
-            padding: 12px 14px;
-            font-size: 13px;
-            color: #e2e8f0;
-            line-height: 1.6;
-        }
-
-        /* Table (Diperbaiki) */
-        .table-wrap {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--surface-2);
-        }
-        table {
-            width: 100%;
-            min-width: 640px;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
-        th, td {
-            padding: 10px 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            white-space: nowrap;
-        }
-        th {
-            font-size: 11px;
-            text-transform: uppercase;
-            color: var(--muted);
-            background: var(--surface-2);
-        }
-        tr:last-child td { border-bottom: none; }
-        tr:hover td { background: rgba(255, 255, 255, 0.02); }
-        .empty-state {
-            text-align: center;
-            padding: 28px 16px;
-            color: var(--muted);
-            font-size: 13px;
-            display: none;
-        }
-
-        /* 15 Rumus Grid */
-        .formulas-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(260px, 1fr));
-            gap: 14px;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 8px;
-        }
-        .formula-result {
-            background: var(--surface-2);
-            border: 1px solid rgba(6, 182, 212, 0.35);
-            border-radius: 8px;
-            padding: 10px;
-            text-align: center;
-            margin-top: 10px;
-        }
-        .formula-result span { font-size: 10px; text-transform: uppercase; color: var(--muted); display: block; }
-        .formula-result strong { font-size: 15px; color: #34d399; }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 16px;
-            text-align: center;
-            font-size: 12px;
-            color: var(--muted);
-            background: rgba(15, 23, 42, 0.6);
-            margin-top: 24px;
-        }
-
-        /* Toast & Modal */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #0f172a;
-            border: 1px solid var(--primary);
-            border-left: 4px solid var(--primary);
-            color: #fff;
-            padding: 10px 16px;
-            border-radius: 10px;
-            font-size: 13px;
-            z-index: 60;
-            display: none;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.7);
+        .hide-text .menu-text, .hide-text .section-title, .hide-text .sidebar-footer { display: none; }
+        .hide-text hr { margin-left: 10px; margin-right: 10px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .video-container { display: none; }
+        .playing .video-container { display: block; }
+        .playing .category-chips { display: none; }
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.6);
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
-            z-index: 70;
+            z-index: 1000;
         }
-        .modal-backdrop.open { display: flex; }
-        .modal-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            width: 100%;
-            max-width: 360px;
+        .modal-overlay.active { display: flex; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background-color: #282828;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            width: 320px;
+            z-index: 110;
         }
-        .modal-box h3 { font-size: 16px; margin-bottom: 8px; }
-        .modal-box p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .grid-2col { grid-template-columns: 1fr; }
-            .formulas-grid { grid-template-columns: repeat(2, 1fr); }
+        .dropdown-menu.active { display: block; }
+        #comment-actions { display: none; }
+        #comment-input:focus + #comment-underline { transform: scaleX(1); }
+        #comment-underline { transform: scaleX(0); transition: transform 0.2s ease-in-out; }
+        #video-description.collapsed {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
-        @media (max-width: 600px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .mini-grid { grid-template-columns: repeat(2, 1fr); }
-            .formulas-grid { grid-template-columns: 1fr; }
-            .pond-box { height: 180px; }
+        html { width: 100%; height: 100%; overflow-x: hidden; }
+        body {
+            width: 100vw; min-height: 100vh; min-height: 100dvh;
+            margin: 0; padding: 0; overflow-x: hidden;
+            background-color: #0f0f0f; display: flex; flex-direction: column;
         }
-
-        /* Print / Simpan PDF */
-        .print-only { display: none; }
-        @media print {
-            body { background: #fff; color: #0f172a; }
-            .no-print, .pond-box, .tabs, footer { display: none !important; }
-            .print-only { display: block; margin-bottom: 16px; border-bottom: 2px solid #0891b2; padding-bottom: 8px; }
-            .card, .mini-card, .rekom-box, .formula-result {
-                background: #fff !important;
-                border: 1px solid #cbd5e1 !important;
-                color: #0f172a !important;
-            }
-            .stat-val, .mini-card strong, h2, h3, td { color: #0f172a !important; }
-            th { background: #f1f5f9 !important; color: #0f172a !important; }
-            .tab-content { display: block !important; margin-bottom: 18px; }
+        .mobile-container {
+            width: 100vw; max-width: 100vw; min-height: 100vh; min-height: 100dvh;
+            flex: 1; background-color: #0f0f0f; position: relative;
+            box-shadow: none; border: none; margin: 0; padding: 0;
+            display: flex; flex-direction: column;
         }
+        #app-container { flex: 1; width: 100%; }
+        .video-container { width: 100%; margin-left: 0; margin-right: 0; }
+        .video-container iframe { width: 100%; height: 100%; }
+        .playing #main-content { padding-left: 0 !important; padding-right: 0 !important; width: 100%; }
+        .playing #video-player-section { width: 100%; }
+        .playing #video-player-section > div:not(:first-child) { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .playing #comments-section, .playing #dynamic-content, .playing #categories { padding-left: 0.75rem; padding-right: 0.75rem; }
     </style>
 </head>
-<body>
-
-    <!-- Notifikasi Toast -->
-    <div id="toast" class="toast no-print"></div>
-
-    <!-- Header -->
-    <header class="no-print">
-        <div class="header-inner">
-            <div class="brand">
-                <div class="brand-icon" id="logo-anim" title="Animasi Logo Aktif">
-                    🦐
-                    <span class="logo-count" id="logo-count">1</span>
-                </div>
-                <div>
-                    <h1>Budidaya Vaname <span style="color:#22d3ee;">Jalur 47</span></h1>
-                    <p>100% Tanpa Internet • Aplikasi dibuat oleh Purwanto Abee</p>
-                </div>
-            </div>
-            <div class="header-actions">
-                <button class="btn btn-success" onclick="exportToPDF()">📄 Simpan PDF</button>
-                <button class="btn btn-secondary" onclick="toggleFullscreen()" id="btn-fullscreen">⛶ Layar Penuh</button>
+<body class="font-sans antialiased">
+  <div class="mobile-container">
+    <nav class="fixed top-0 left-0 right-0 h-14 bg-[#0f0f0f] flex items-center justify-between px-4 z-50">
+        <div class="flex items-center">
+            <button id="menu-btn" class="p-2 hover:bg-zinc-800 rounded-full text-xl mr-2"><i class="fas fa-bars"></i></button>
+            <div class="flex items-center cursor-pointer" onclick="location.reload()">
+                <i class="fab fa-youtube text-red-600 text-3xl"></i>
+                <span class="font-bold text-xl tracking-tighter ml-1 hidden sm:block">YouTube</span>
+                <span class="text-[10px] text-zinc-400 self-start mt-1 ml-1">ID</span>
             </div>
         </div>
-    </header>
+        <div class="flex flex-grow max-w-[720px] items-center ml-2 md:ml-10">
+            <div class="flex flex-grow items-center bg-zinc-900 border border-zinc-700 rounded-l-full px-3 py-1.5 focus-within:border-blue-500">
+                <i class="fas fa-search text-zinc-400 mr-2 hidden sm:block"></i>
+                <input id="search-input" type="text" placeholder="Telusuri" class="bg-transparent outline-none w-full text-white text-xs sm:text-sm placeholder-zinc-400">
+            </div>
+            <button id="search-btn" type="button" class="bg-zinc-800 border border-l-0 border-zinc-700 px-4 py-1.5 rounded-r-full hover:bg-zinc-700">
+                <i class="fas fa-search text-white text-xs sm:text-sm"></i>
+            </button>
+        </div>
+        <div class="flex items-center space-x-2 sm:space-x-4 relative">
+            <button id="notif-btn" class="p-2 hover:bg-zinc-800 rounded-full relative">
+                <i class="fas fa-bell"></i>
+                <span id="notif-count" class="absolute top-1 right-1 bg-red-600 text-[10px] px-1 rounded-full">3</span>
+            </button>
+            <div id="notif-dropdown" class="dropdown-menu">
+                <div class="p-4 border-b border-zinc-700 flex justify-between items-center">
+                    <span class="font-bold text-white">Notifikasi</span>
+                    <i class="fas fa-cog text-zinc-400 cursor-pointer"></i>
+                </div>
+                <div class="max-h-[400px] overflow-y-auto custom-scrollbar">
+                    <div class="p-4 flex space-x-3 hover:bg-zinc-700 cursor-pointer border-b border-zinc-800/50">
+                        <audio controls>
+                            <source src="https://www.dropbox.com/scl/fi/0fb5jjf5bponofbkjt128/01.-Bertahan-Di-Sana.mp3?rlkey=895ljljrjp6h65shxa31okuvt&amp;st=imfqj3nj&amp;dl=1" type="audio/mpeg">
+                            Browser Anda tidak mendukung elemen audio.
+                        </audio>
+                    </div>
+                    <a href="https://youtube.com/@tutorial_anda" target="_blank" class="p-4 flex space-x-3 hover:bg-zinc-700 cursor-pointer border-b border-zinc-800/50 transition-colors block">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex-shrink-0 overflow-hidden"><img src="https://i.pravatar.cc/150?u=design" alt="avatar"></div>
+                        <div class="flex-grow">
+                            <p class="text-sm text-zinc-200"><b>Creative Design</b> membagikan aset gratis: UI Kit Dark Mode</p>
+                            <p class="text-xs text-zinc-400 mt-1">5 jam yang lalu</p>
+                        </div>
+                    </a>
+                    <a href="https://google.com" target="_blank" class="p-4 flex space-x-3 hover:bg-zinc-700 cursor-pointer transition-colors block">
+                        <div class="w-12 h-12 bg-orange-500 rounded-full flex-shrink-0 overflow-hidden"><img src="https://i.pravatar.cc/150?u=promo" alt="avatar"></div>
+                        <div class="flex-grow">
+                            <p class="text-sm text-zinc-200"><b>Sistem</b>: Jangan lewatkan diskon 50% untuk langganan Pro!</p>
+                            <p class="text-xs text-zinc-400 mt-1">1 hari yang lalu</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center cursor-pointer ml-2 overflow-hidden"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&amp;auto=format&amp;fit=crop&amp;q=80" alt="Profil" class="w-full h-full object-cover"></div>
+        </div>
+    </nav>
 
-    <!-- Header Cetak PDF -->
-    <div class="print-only" style="padding: 0 16px;">
-        <h2>Laporan Budidaya Udang Vaname - AquaVaname Offline</h2>
-        <p id="print-date" style="font-size:12px;color:#475569;"></p>
+    <div id="sidebar-overlay"></div>
+
+    <div class="flex pt-14" id="app-container">
+        <aside id="sidebar" class="fixed left-0 bottom-0 top-14 w-60 bg-[#0f0f0f] overflow-y-auto custom-scrollbar hidden md:block z-40 pb-4">
+            <div class="flex items-center px-4 h-14 md:hidden">
+                <button id="menu-close-btn" class="p-2 hover:bg-zinc-800 rounded-full text-xl mr-2"><i class="fas fa-bars"></i></button>
+                <i class="fab fa-youtube text-red-600 text-3xl"></i>
+                <span class="font-bold text-xl tracking-tighter ml-1">YouTube</span>
+            </div>
+            <div class="p-3 space-y-1">
+                <div class="sidebar-item active-sidebar flex items-center p-2 rounded-xl cursor-pointer" onclick="location.reload()">
+                    <i class="fas fa-house w-10 text-xl text-center"></i><span class="menu-text ml-4">Beranda</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer">
+                    <i class="fab fa-youtube-square w-10 text-xl text-center"></i><span class="menu-text ml-4">Shorts</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer">
+                    <i class="fas fa-clapperboard w-10 text-xl text-center"></i><span class="menu-text ml-4">Subscription</span>
+                </div>
+            </div>
+            <hr class="border-zinc-700 my-3 mx-4">
+            <div class="p-3 space-y-1">
+                <div class="px-3 mb-2 font-bold menu-text text-base section-title">Cards Id Purwanto</div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800"><i class="fas fa-tower-broadcast w-10 text-xl text-center"></i><span class="menu-text ml-4">Live</span></div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800"><i class="fas fa-chart-line w-10 text-xl text-center"></i><span class="menu-text ml-4">Statistik</span></div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800"><i class="fas fa-comment-dots w-10 text-xl text-center"></i><span class="menu-text ml-4">Komentar</span></div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800"><i class="fas fa-sack-dollar w-10 text-xl text-center"></i><span class="menu-text ml-4">Penghasilan</span></div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800"><i class="fas fa-music w-10 text-xl text-center"></i><span class="menu-text ml-4">Koleksi Audio</span></div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800"><i class="fas fa-gear w-10 text-xl text-center"></i><span class="menu-text ml-4">Setelan</span></div>
+
+            </div>
+            <hr class="border-zinc-700 my-3 mx-4">
+            <div class="p-3 space-y-1">
+                <div class="px-3 mb-2 font-bold menu-text text-base section-title">Subscription</div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800 transition">
+                    <div class="w-6 h-6 rounded-full bg-zinc-700 mr-4 overflow-hidden"><img src="https://i.pravatar.cc/150?u=sub1" alt="Tech Inside"></div>
+                    <span class="menu-text text-sm">Tech Inside</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800 transition">
+                    <div class="w-6 h-6 rounded-full bg-zinc-700 mr-4 overflow-hidden"><img src="https://i.pravatar.cc" alt="Gadget Review"></div>
+                    <span class="menu-text text-sm">Gadget Review</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800 transition">
+                    <div class="w-6 h-6 rounded-full bg-zinc-700 mr-4 overflow-hidden"><img src="https://i.pravatar.cc" alt="Cooking Master"></div>
+                    <span class="menu-text text-sm">Cooking Master</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800 transition">
+                    <div class="w-6 h-6 rounded-full bg-zinc-700 mr-4 overflow-hidden"><img src="https://i.pravatar.cc" alt="Music Vibe"></div>
+                    <span class="menu-text text-sm">Music Vibe</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800 transition">
+                    <div class="w-6 h-6 rounded-full bg-zinc-700 mr-4 overflow-hidden"><img src="https://i.pravatar.cc" alt="Daily Vlog"></div>
+                    <span class="menu-text text-sm">Daily Vlog</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 rounded-xl cursor-pointer hover:bg-zinc-800 transition">
+                    <div class="w-6 h-6 rounded-full bg-zinc-700 mr-4 overflow-hidden"><img src="https://i.pravatar.cc" alt="Gaming Indo"></div>
+                    <span class="menu-text text-sm">Gaming Indo</span>
+                </div>
+
+            </div>
+            <hr class="border-zinc-700 my-3 mx-4">
+        </aside>
+
+        <main id="main-content" class="flex-grow p-3 transition-all duration-200">
+            <div id="video-player-section" class="video-container mb-4">
+                <div class="w-full bg-black aspect-video rounded-lg overflow-hidden shadow-xl">
+                    <iframe id="main-iframe" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="mt-3">
+                    <h1 id="playing-title" class="text-base font-bold line-clamp-2 leading-snug">Judul Video</h1>
+                    <div class="flex items-center justify-between mt-3 gap-2">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-zinc-700 mr-2 overflow-hidden flex-shrink-0"><img id="playing-avatar" src="" class="w-full h-full"></div>
+                            <div class="min-w-0">
+                                <h3 id="playing-channel" class="font-bold text-xs truncate">Nama Channel</h3>
+                                <p class="text-zinc-400 text-[10px]">991,2 jt sub</p>
+                            </div>
+                            <button class="ml-2 bg-white text-black px-3 py-1 rounded-full font-semibold text-xs hover:bg-zinc-200 transition-colors flex-shrink-0">Subscribe</button>
+                        </div>
+                        <div class="flex items-center space-x-1 flex-shrink-0">
+                            <button class="bg-zinc-800 px-3 py-1 rounded-full hover:bg-zinc-700 text-xs flex items-center transition-colors"><i class="far fa-thumbs-up mr-1 text-xs"></i> 992rb</button>
+                            <button id="share-btn" class="bg-zinc-800 px-3 py-1 rounded-full hover:bg-zinc-700 text-xs flex items-center transition-colors"><i class="fas fa-share mr-1 text-xs"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div id="description-box" class="mt-4 bg-zinc-800 rounded-xl p-3 cursor-pointer hover:bg-zinc-700 transition-colors" onclick="toggleDescription()">
+                    <div class="flex flex-col">
+                        <div class="flex space-x-2 text-sm font-bold mb-1">
+                            <span id="playing-views">0x ditonton</span>
+                            <span id="playing-time">0 hari lalu</span>
+                            <span class="text-zinc-400 font-medium">#coding #tutorial</span>
+                        </div>
+                        <div id="video-description" class="text-sm text-zinc-200 whitespace-pre-wrap collapsed">Selamat datang di channel kami! Dalam video ini, kita akan membahas secara mendalam topik yang sangat menarik. Pastikan untuk menekan tombol subscribe dan nyalakan notifikasi agar tidak ketinggalan update terbaru dari kami.
+Ayo kita belajar bersama dan tingkatkan skill kita ke level selanjutnya! Jangan lupa bagikan video ini jika bermanfaat.</div>
+                        <div class="mt-4 pt-3 border-t border-zinc-700/60" onclick="event.stopPropagation()">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
+                                    <i class="fas fa-shopping-bag text-red-500"></i> Produk Direkomendasikan
+                                </span>
+                                <div class="flex items-center space-x-3">
+                                    <button onclick="toggleCartModal(true); event.stopPropagation()" class="relative bg-zinc-700 hover:bg-zinc-600 px-2.5 py-1 rounded-full flex items-center text-xs font-medium text-white transition">
+                                        <i class="fas fa-shopping-cart mr-1 text-yellow-400"></i> Keranjang
+                                        <span id="cart-badge" class="ml-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full hidden">0</span>
+                                    </button>
+                                    <span class="text-xs text-zinc-400 font-medium" id="product-slide-indicator">Halaman 1 dari 3</span>
+                                </div>
+                            </div>
+                            <div class="relative group/slider overflow-hidden rounded-xl bg-zinc-900 border border-zinc-700/50 p-2">
+                                <div id="product-slider-track" class="flex transition-transform duration-300 ease-in-out">
+
+                                    <!-- Slide Halaman 1 -->
+                                    <div class="w-full flex-shrink-0 px-1">
+                                        <div class="flex items-center space-x-3 bg-zinc-800/80 p-3 rounded-lg hover:bg-zinc-700/90 transition group/item">
+                                            <a href="https://tokopedia.com" target="_blank" class="w-24 h-24 rounded-lg overflow-hidden bg-black flex-shrink-0 border border-zinc-700 block">
+                                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&amp;auto=format&amp;fit=crop&amp;q=80" alt="Headphone Premium Wireless Noise Cancelling" class="w-full h-full object-cover group-hover/item:scale-105 transition duration-300">
+                                            </a>
+                                            <div class="flex-grow min-w-0">
+                                                <span class="inline-block px-1.5 py-0.5 bg-red-600/20 text-red-400 text-[10px] font-semibold rounded mb-1">PROMO HARI INI</span>
+                                                <a href="https://tokopedia.com" target="_blank" class="block">
+                                                    <h4 class="text-sm font-bold text-white truncate group-hover/item:text-blue-400">Headphone Premium Wireless Noise Cancelling</h4>
+                                                </a>
+                                                <p class="text-xs text-emerald-400 font-semibold mt-1">Rp 1.250.000 <span class="text-[10px] text-zinc-400 line-through">Rp 1.999.000</span></p>
+                                                <div class="mt-2 flex items-center space-x-2">
+                                                    <button onclick="addToCart('Headphone Premium Wireless', 1250000, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop&q=80'); event.stopPropagation()" class="text-xs bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1 transition">
+                                                        <i class="fas fa-cart-plus"></i> + Keranjang
+                                                    </button>
+                                                    <a href="https://tokopedia.com" target="_blank" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-1.5 rounded-full inline-flex items-center gap-1 transition">
+                                                        Beli Direct <i class="fas fa-external-link-alt text-[10px]"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Slide Halaman 2 -->
+                                    <div class="w-full flex-shrink-0 px-1">
+                                        <div class="flex items-center space-x-3 bg-zinc-800/80 p-3 rounded-lg hover:bg-zinc-700/90 transition group/item">
+                                            <a href="https://shopee.co.id" target="_blank" class="w-24 h-24 rounded-lg overflow-hidden bg-black flex-shrink-0 border border-zinc-700 block">
+                                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&amp;auto=format&amp;fit=crop&amp;q=80" alt="Smartwatch Minimalis Fitness &amp; Heart Rate Tracker" class="w-full h-full object-cover group-hover/item:scale-105 transition duration-300">
+                                            </a>
+                                            <div class="flex-grow min-w-0">
+                                                <span class="inline-block px-1.5 py-0.5 bg-blue-600/20 text-blue-400 text-[10px] font-semibold rounded mb-1">BEST SELLER</span>
+                                                <a href="https://shopee.co.id" target="_blank" class="block">
+                                                    <h4 class="text-sm font-bold text-white truncate group-hover/item:text-blue-400">Smartwatch Minimalis Fitness &amp; Heart Rate Tracker</h4>
+                                                </a>
+                                                <p class="text-xs text-emerald-400 font-semibold mt-1">Rp 450.000 <span class="text-[10px] text-zinc-400 line-through">Rp 800.000</span></p>
+                                                <div class="mt-2 flex items-center space-x-2">
+                                                    <button onclick="addToCart('Smartwatch Minimalis Fitness', 450000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80'); event.stopPropagation()" class="text-xs bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1 transition">
+                                                        <i class="fas fa-cart-plus"></i> + Keranjang
+                                                    </button>
+                                                    <a href="https://shopee.co.id" target="_blank" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-1.5 rounded-full inline-flex items-center gap-1 transition">
+                                                        Beli Direct <i class="fas fa-external-link-alt text-[10px]"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Slide Halaman 3 -->
+                                    <div class="w-full flex-shrink-0 px-1">
+                                        <div class="flex items-center space-x-3 bg-zinc-800/80 p-3 rounded-lg hover:bg-zinc-700/90 transition group/item">
+                                            <a href="https://blibli.com" target="_blank" class="w-24 h-24 rounded-lg overflow-hidden bg-black flex-shrink-0 border border-zinc-700 block">
+                                                <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&amp;auto=format&amp;fit=crop&amp;q=80" alt="Keyboard Mekanikal Gaming RGB Wireless" class="w-full h-full object-cover group-hover/item:scale-105 transition duration-300">
+                                            </a>
+                                            <div class="flex-grow min-w-0">
+                                                <span class="inline-block px-1.5 py-0.5 bg-emerald-600/20 text-emerald-400 text-[10px] font-semibold rounded mb-1">STOK TERBATAS</span>
+                                                <a href="https://blibli.com" target="_blank" class="block">
+                                                    <h4 class="text-sm font-bold text-white truncate group-hover/item:text-blue-400">Keyboard Mekanikal Gaming RGB Wireless</h4>
+                                                </a>
+                                                <p class="text-xs text-emerald-400 font-semibold mt-1">Rp 780.000 <span class="text-[10px] text-zinc-400 line-through">Rp 1.100.000</span></p>
+                                                <div class="mt-2 flex items-center space-x-2">
+                                                    <button onclick="addToCart('Keyboard Mekanikal Gaming RGB', 780000, 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&auto=format&fit=crop&q=80'); event.stopPropagation()" class="text-xs bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1 transition">
+                                                        <i class="fas fa-cart-plus"></i> + Keranjang
+                                                    </button>
+                                                    <a href="https://blibli.com" target="_blank" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-1.5 rounded-full inline-flex items-center gap-1 transition">
+                                                        Beli Direct <i class="fas fa-external-link-alt text-[10px]"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button onclick="slideProduct(-1); event.stopPropagation()" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-black text-white w-8 h-8 rounded-full flex items-center justify-center transition opacity-80 hover:opacity-100 z-10"><i class="fas fa-chevron-left text-sm"></i></button>
+                                <button onclick="slideProduct(1); event.stopPropagation()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-black text-white w-8 h-8 rounded-full flex items-center justify-center transition opacity-80 hover:opacity-100 z-10"><i class="fas fa-chevron-right text-sm"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex space-x-4 mb-8"></div>
+            </div>
+
+            <div id="categories" class="category-chips flex space-x-3 mb-6 overflow-x-auto whitespace-nowrap pb-2 no-scrollbar">
+                <button class="cat-btn bg-white text-black" onclick="renderVideos('satu')">Hiburan</button>
+                    <button class="cat-btn bg-zinc-800 hover:bg-zinc-700" onclick="renderVideos('dua')">Cards Id Purwanto</button>
+            </div>
+
+            <div id="dynamic-content">
+                <div id="video-grid" class="grid grid-cols-1 gap-y-4"></div>
+            </div>
+        </main>
+    </div>
+  </div>
+
+    <div id="share-modal" class="modal-overlay fixed inset-0 px-4">
+        <div class="bg-zinc-900 w-full max-w-lg rounded-2xl p-6 shadow-2xl relative">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-medium">Bagikan</h2>
+                <button id="close-modal" class="p-2 hover:bg-zinc-800 rounded-full"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="flex space-x-4 overflow-x-auto no-scrollbar pb-4 mb-6">
+                <div class="flex flex-col items-center space-y-2 cursor-pointer flex-shrink-0"><div class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl"><i class="fab fa-whatsapp"></i></div><span class="text-xs text-zinc-400">WhatsApp</span></div>
+                <div class="flex flex-col items-center space-y-2 cursor-pointer flex-shrink-0"><div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center text-white text-2xl"><i class="fab fa-facebook-f"></i></div><span class="text-xs text-zinc-400">Facebook</span></div>
+                <div class="flex flex-col items-center space-y-2 cursor-pointer flex-shrink-0"><div class="w-14 h-14 bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 rounded-full flex items-center justify-center text-white text-2xl"><i class="fab fa-instagram"></i></div><span class="text-xs text-zinc-400">Instagram</span></div>
+                <div class="flex flex-col items-center space-y-2 cursor-pointer flex-shrink-0"><div class="w-14 h-14 bg-sky-500 rounded-full flex items-center justify-center text-white text-2xl"><i class="fab fa-telegram-plane"></i></div><span class="text-xs text-zinc-400">Telegram</span></div>
+                <div class="flex flex-col items-center space-y-2 cursor-pointer flex-shrink-0"><div class="w-14 h-14 bg-black rounded-full flex items-center justify-center text-white text-2xl border border-zinc-700"><i class="fab fa-tiktok"></i></div><span class="text-xs text-zinc-400">TikTok</span></div>
+            </div>
+            <div class="bg-black border border-zinc-800 rounded-xl flex items-center p-1 pl-4">
+                <input id="share-url" type="text" readonly class="bg-transparent flex-grow text-sm outline-none text-zinc-300">
+                <button onclick="copyShareUrl()" class="bg-blue-600 hover:bg-blue-700 text-black font-semibold px-6 py-2 rounded-full text-sm ml-2">Salin</button>
+            </div>
+        </div>
     </div>
 
-    <main>
-        <!-- Visualisasi Kolam 3D Isometrik (Canvas 2D Murni - Offline) -->
-        <section class="pond-box no-print">
-            <canvas id="pond-canvas"></canvas>
-            <div class="pond-overlay">
-                <strong>Simulasi Kolam 3D Offline</strong>
-                <span>Geser mouse/jari untuk memutar sudut kolam • Aerator Aktif</span>
+    <div id="cart-modal" class="modal-overlay fixed inset-0 px-4">
+        <div class="bg-zinc-900 w-full max-w-md rounded-2xl p-6 shadow-2xl relative border border-zinc-800">
+            <div class="flex justify-between items-center mb-4 border-b border-zinc-800 pb-3">
+                <div class="flex items-center space-x-2"><i class="fas fa-shopping-cart text-yellow-500 text-xl"></i><h2 class="text-lg font-bold text-white">Keranjang Belanja Anda</h2></div>
+                <button onclick="toggleCartModal(false)" class="p-2 hover:bg-zinc-800 rounded-full text-zinc-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
             </div>
-        </section>
-
-        <!-- Ringkasan Cepat -->
-        <section class="stats-grid">
-            <div class="card">
-                <div class="stat-label">Total Benur Tebar</div>
-                <div class="stat-val" id="stat-tebar">0</div>
-                <div class="stat-sub">Ekor (Aktif)</div>
-            </div>
-            <div class="card">
-                <div class="stat-label">Total Pakan</div>
-                <div class="stat-val" id="stat-pakan">0 kg</div>
-                <div class="stat-sub">Akumulasi pakan</div>
-            </div>
-            <div class="card">
-                <div class="stat-label">Total Panen</div>
-                <div class="stat-val" id="stat-panen">0 kg</div>
-                <div class="stat-sub">Biomassa terpanen</div>
-            </div>
-            <div class="card">
-                <div class="stat-label">Estimasi FCR</div>
-                <div class="stat-val" id="stat-fcr">-</div>
-                <div class="stat-sub">Rasio Konversi Pakan</div>
-            </div>
-        </section>
-
-        <!-- Navigasi Tab -->
-        <nav class="tabs no-print">
-            <button class="tab-btn active" id="nav-target" onclick="switchTab('tab-target')">🎯 Simulasi Target Panen</button>
-            <button class="tab-btn" id="nav-catatan" onclick="switchTab('tab-catatan')">📒 Catatan Tebar, Pakan &amp; Panen</button>
-            <button class="tab-btn" id="nav-rumus" onclick="switchTab('tab-rumus')">🧮 24 Fitur Rumus Vaname</button>
-            <button class="tab-btn" id="nav-modal" onclick="switchTab('tab-modal')">💸 Potongan Biaya Modal</button>
-            <button class="tab-btn" id="nav-pindah" onclick="switchTab('tab-pindah')">🔄 Pindah Udang Antar Tambak</button>
-            <button class="tab-btn" id="nav-sr" onclick="switchTab('tab-sr')">📊 Asumsi SR &amp; Cek Anco</button>
-        </nav>
-
-        <!-- TAB 1: SIMULASI TARGET PANEN -->
-        <section id="tab-target" class="tab-content active">
-            <div class="grid-2col">
-                <div class="card">
-                    <h2>Atur Target Budidaya Anda</h2>
-                    <p class="subtitle">Ubah angka di bawah, semua perhitungan otomatis menyesuaikan.</p>
-                    <div class="form-group">
-                        <label for="tgt-panen">Target Panen (Kg) — 1 Ton = 1000</label>
-                        <input type="number" id="tgt-panen" value="1000" oninput="hitungTarget()">
-                    </div>
-                    <div class="form-group">
-                        <label for="tgt-tebar">Padat Tebar Benur (Ekor)</label>
-                        <input type="number" id="tgt-tebar" value="50000" oninput="hitungTarget()">
-                    </div>
-                    <div class="form-group">
-                        <label for="tgt-doc">Target Usia Panen / DOC (Hari)</label>
-                        <input type="number" id="tgt-doc" value="60" oninput="hitungTarget()">
-                    </div>
-                    <div class="form-group">
-                        <label for="tgt-sr">Asumsi SR / Kelulusan Hidup (%)</label>
-                        <input type="number" id="tgt-sr" value="85" max="100" oninput="hitungTarget()">
-                    </div>
-                    <div class="form-group" style="margin-bottom:0;">
-                        <label for="tgt-fcr">Target FCR (Rasio Pakan)</label>
-                        <input type="number" step="0.1" id="tgt-fcr" value="1.2" oninput="hitungTarget()">
-                    </div>
-                    <div class="form-group" style="margin-top:12px;">
-                        <label for="tgt-frek">Frekuensi / Porsi Pakan per Hari (Kali)</label>
-                        <input type="number" id="tgt-frek" value="4" min="1" max="10" oninput="hitungTarget()">
-                    </div>
-                    <div class="form-group" style="margin-bottom:0;">
-                        <label for="tgt-harga">Harga Jual Udang per Kg (Rp) <span id="lbl-harga-auto" style="color:#22d3ee;font-size:11px;">(Otomatis sesuai Size)</span></label>
-                        <input type="number" id="tgt-harga" value="0" placeholder="0 = Otomatis sesuai Size" oninput="hitungTarget()">
-                    </div>
+            <div id="cart-items-container" class="max-h-60 overflow-y-auto custom-scrollbar space-y-3 mb-4 pr-1"></div>
+            <div class="border-t border-zinc-800 pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-sm font-semibold text-zinc-400">Total Biaya:</span>
+                    <span id="cart-total-price" class="text-lg font-bold text-emerald-400">Rp 0</span>
                 </div>
-                <div class="card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h2 style="margin-bottom:2px;">Hasil Analisis &amp; Yang Harus Diubah</h2>
-                            <p class="subtitle" style="margin-bottom:0;">Otomatis menghitung kebutuhan agar target tercapai.</p>
-                        </div>
-                        <span id="tgt-badge" class="badge badge-ok">Realistis</span>
-                    </div>
-
-                    <div class="mini-grid">
-                        <div class="mini-card">
-                            <span>Target Size Udang</span>
-                            <strong id="res-tgt-size" class="text-cyan">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Target ABW (Berat/Ekor)</span>
-                            <strong id="res-tgt-abw">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Target ADG (Tumbuh/Hari)</span>
-                            <strong id="res-tgt-adg" class="text-amber">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Total Kebutuhan Pakan</span>
-                            <strong id="res-tgt-pakan">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Rata-rata Pakan / Hari</span>
-                            <strong id="res-tgt-pakan-hari">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Minimal Kincir (Aerator)</span>
-                            <strong id="res-tgt-kincir" class="text-green">-</strong>
-                        </div>
-                    </div>
-
-                    <div id="tgt-rekomendasi" class="rekom-box"></div>
-
-                    <!-- Tambahan: Simulasi Pakan/Porsi, Sampling & Pendapatan -->
-                    <div class="mini-grid" style="margin-top:14px;">
-                        <div class="mini-card">
-                            <span>Porsi Pakan / Pemberian</span>
-                            <strong id="res-tgt-porsi" class="text-cyan">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Pencapaian Bobot / Minggu</span>
-                            <strong id="res-tgt-adg-minggu" class="text-amber">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Estimasi Pendapatan (Omzet)</span>
-                            <strong id="res-tgt-omzet" class="text-green">-</strong>
-                        </div>
-                    </div>
-
-                    <div style="margin-top:14px;">
-                        <h3 style="font-size:13px;color:#e2e8f0;margin-bottom:8px;">📋 Jadwal Target Sampling Mingguan &amp; Porsi Pakan</h3>
-                        <div class="table-wrap">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Minggu (DOC)</th>
-                                        <th>Target ABW (g/ekor)</th>
-                                        <th>Target Size</th>
-                                        <th>Est. Biomassa (kg)</th>
-                                        <th>Pakan / Hari (kg)</th>
-                                        <th>Pakan / Porsi (kg)</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tbody-sampling"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 2: CATATAN TEBAR, PAKAN & PANEN -->
-        <section id="tab-catatan" class="tab-content">
-            <div class="grid-2col">
-                <div class="card no-print">
-                    <h2>Tambah Catatan Baru</h2>
-                    <p class="subtitle">Semua catatan tersimpan otomatis di perangkat (offline).</p>
-                    <form id="form-catatan">
-                        <div class="form-group">
-                            <label for="inp-tanggal">Tanggal</label>
-                            <input type="date" id="inp-tanggal" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="inp-kategori">Kategori</label>
-                            <select id="inp-kategori" onchange="updateFormPlaceholder()">
-                                <option value="Tebar">Tebar Benur</option>
-                                <option value="Pakan">Pakan Harian</option>
-                                <option value="Panen">Panen</option>
-                                <option value="Kualitas Air">Kualitas Air</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="inp-kolam">Nama / Nomor Kolam</label>
-                            <input type="text" id="inp-kolam" placeholder="Contoh: Kolam A1" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="inp-jumlah" id="lbl-jumlah">Jumlah Benur (Ekor)</label>
-                            <input type="number" step="any" id="inp-jumlah" placeholder="0" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="inp-ket">Keterangan (Opsional)</label>
-                            <input type="text" id="inp-ket" placeholder="Catatan tambahan...">
-                        </div>
-                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">+ Simpan Catatan</button>
-                    </form>
-                </div>
-
-                <div class="card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h2 style="margin-bottom:2px;">Riwayat Catatan Budidaya</h2>
-                            <p class="subtitle" style="margin-bottom:0;">Data tebar, pakan, panen &amp; kualitas air.</p>
-                        </div>
-                        <button class="btn btn-danger btn-sm no-print" onclick="clearAllData()">Hapus Semua</button>
-                    </div>
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Tanggal</th>
-                                    <th>Kategori</th>
-                                    <th>Kolam</th>
-                                    <th>Jumlah</th>
-                                    <th>Keterangan</th>
-                                    <th class="no-print" style="text-align:center;">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbody-catatan"></tbody>
-                        </table>
-                    </div>
-                    <div id="empty-state" class="empty-state">
-                        Belum ada catatan. Tambahkan catatan pertama Anda di samping.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 3: 24 FITUR RUMUS VANAME -->
-        <section id="tab-rumus" class="tab-content">
-            <div class="formulas-grid" id="formulas-grid"></div>
-        </section>
-
-        <!-- TAB 4: POTONGAN BIAYA MODAL -->
-        <section id="tab-modal" class="tab-content">
-            <div class="grid-2col">
-                <div class="card no-print">
-                    <h2>Tambah Biaya Modal</h2>
-                    <p class="subtitle">Catat pembelian benur, pakan, obat-obatan, dll.</p>
-                    <form id="form-modal">
-                        <div class="form-group">
-                            <label for="mdl-tanggal">Tanggal</label>
-                            <input type="date" id="mdl-tanggal" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="mdl-kategori">Kategori Biaya</label>
-                            <select id="mdl-kategori">
-                                <option value="Pakan">Pakan</option>
-                                <option value="Benur">Benur</option>
-                                <option value="Obat-obatan">Obat-obatan</option>
-                                <option value="Listrik/Operasional">Listrik / Operasional</option>
-                                <option value="Lainnya">Lainnya</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="mdl-item">Nama Item / Keterangan</label>
-                            <input type="text" id="mdl-item" placeholder="Contoh: Pakan Starter 20 sak" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="mdl-biaya">Nominal Biaya (Rp)</label>
-                            <input type="number" step="any" id="mdl-biaya" placeholder="0" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">+ Simpan Biaya Modal</button>
-                    </form>
-                </div>
-
-                <div class="card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h2 style="margin-bottom:2px;">Ringkasan &amp; Riwayat Biaya Modal</h2>
-                            <p class="subtitle" style="margin-bottom:0;">Otomatis memotong estimasi omzet dari Tab Target Panen.</p>
-                        </div>
-                        <button class="btn btn-danger btn-sm no-print" onclick="clearAllModal()">Hapus Semua</button>
-                    </div>
-
-                    <div class="mini-grid">
-                        <div class="mini-card">
-                            <span>Estimasi Omzet Panen</span>
-                            <strong id="mdl-omzet" class="text-cyan">Rp 0</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Total Biaya Modal</span>
-                            <strong id="mdl-total" class="text-rose">Rp 0</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Estimasi Laba Bersih</span>
-                            <strong id="mdl-laba" class="text-green">Rp 0</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Biaya Pakan</span>
-                            <strong id="mdl-sub-pakan" class="text-amber">Rp 0</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Biaya Benur</span>
-                            <strong id="mdl-sub-benur">Rp 0</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Biaya Obat-obatan</span>
-                            <strong id="mdl-sub-obat">Rp 0</strong>
-                        </div>
-                    </div>
-
-                    <div class="rekom-box" style="margin-bottom:12px;">
-                        Estimasi HPP per Kg Udang: <strong id="mdl-hpp" class="text-cyan">Rp 0</strong>
-                    </div>
-
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Tanggal</th>
-                                    <th>Kategori</th>
-                                    <th>Item / Keterangan</th>
-                                    <th>Nominal</th>
-                                    <th class="no-print" style="text-align:center;">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbody-modal"></tbody>
-                        </table>
-                    </div>
-                    <div id="empty-modal" class="empty-state">
-                        Belum ada data biaya modal. Tambahkan biaya pertama Anda di samping.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 5: PINDAH UDANG ANTAR TAMBAK -->
-        <section id="tab-pindah" class="tab-content">
-            <div class="grid-2col">
-                <div class="card no-print">
-                    <h2>Catat Pindah Udang</h2>
-                    <p class="subtitle">Hitung estimasi panen, sisa hari, dan porsi pakan otomatis.</p>
-                    <form id="form-pindah">
-                        <div class="form-group">
-                            <label for="pnd-tanggal">Tanggal Pindah</label>
-                            <input type="date" id="pnd-tanggal" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="pnd-asal">Tambak Asal</label>
-                            <input type="text" id="pnd-asal" placeholder="Contoh: Tambak A1" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="pnd-tujuan">Tambak Tujuan</label>
-                            <input type="text" id="pnd-tujuan" placeholder="Contoh: Tambak B1" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="pnd-bio">Biomassa Dipindah (kg)</label>
-                            <input type="number" step="0.1" id="pnd-bio" value="200" oninput="previewPindah()" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="pnd-abw">Berat Rata-rata / ABW Kini (gram/ekor)</label>
-                            <input type="number" step="0.1" id="pnd-abw" value="10" oninput="previewPindah()" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="pnd-doc">Usia Sekarang / DOC (Hari)</label>
-                            <input type="number" id="pnd-doc" value="40" oninput="previewPindah()" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="pnd-target-size">Target Berat Panen / ABW (gram/ekor)</label>
-                            <input type="number" step="0.1" id="pnd-target-size" value="20" oninput="previewPindah()" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="pnd-frek">Frekuensi Pakan per Hari (Kali)</label>
-                            <input type="number" id="pnd-frek" value="4" min="1" max="10" oninput="previewPindah()" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="pnd-ket">Keterangan (Opsional)</label>
-                            <input type="text" id="pnd-ket" placeholder="Contoh: Penjarangan populasi">
-                        </div>
-
-                        <div class="rekom-box" style="margin-bottom:12px;">
-                            <div><strong>Preview Hasil &amp; Estimasi Panen:</strong></div>
-                            <div>Est. Jumlah: <strong id="prev-pnd-ekor" class="text-cyan">20.000 ekor</strong> • Size Kini: <strong id="prev-pnd-size" class="text-amber">Size 100</strong></div>
-                            <div>Sisa Waktu Panen: <strong id="prev-pnd-sisa" class="text-green">40 hari</strong> (Est. DOC Panen <strong id="prev-pnd-doc-panen">80</strong>)</div>
-                            <div>Est. Pakan ke Panen: <strong id="prev-pnd-pakan" class="text-cyan">240.0 kg</strong> • Porsi/Kali: <strong id="prev-pnd-porsi" class="text-amber">1.50 kg</strong></div>
-                            <div>Target Sampel/Minggu: <strong id="prev-pnd-sampel-mgg" class="text-green">+1.75 g/mgg</strong> (Size Panen <strong id="prev-pnd-target-size-label">Size 50</strong>)</div>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">+ Simpan Perpindahan</button>
-                    </form>
-                </div>
-
-                <div class="card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h2 style="margin-bottom:2px;">Hasil &amp; Riwayat Pindah Udang</h2>
-                            <p class="subtitle" style="margin-bottom:0;">Total akumulasi dan riwayat perpindahan antar tambak.</p>
-                        </div>
-                        <button class="btn btn-danger btn-sm no-print" onclick="clearAllPindah()">Hapus Semua</button>
-                    </div>
-
-                    <div class="mini-grid">
-                        <div class="mini-card">
-                            <span>Total Biomassa Dipindah</span>
-                            <strong id="pnd-tot-bio" class="text-green">0 kg</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Est. Total Ekor</span>
-                            <strong id="pnd-tot-ekor" class="text-cyan">0 ekor</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Rata-rata Size</span>
-                            <strong id="pnd-avg-size" class="text-amber">-</strong>
-                        </div>
-                    </div>
-
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Tanggal</th>
-                                    <th>Dari → Ke</th>
-                                    <th>Biomassa (kg)</th>
-                                    <th>Est. Ekor</th>
-                                    <th>ABW / Size</th>
-                                    <th>Usia Kini</th>
-                                    <th>Sisa ke Panen</th>
-                                    <th>Pakan/Porsi</th>
-                                    <th>Keterangan</th>
-                                    <th class="no-print" style="text-align:center;">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbody-pindah"></tbody>
-                        </table>
-                    </div>
-                    <div id="empty-pindah" class="empty-state">
-                        Belum ada riwayat pindah udang antar tambak.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 6: ASUMSI KELULUSAN HIDUP (SR) & CEK ANCO -->
-        <section id="tab-sr" class="tab-content">
-            <div class="grid-2col">
-                <div class="card">
-                    <h2>Kalkulator Asumsi SR &amp; Cek Anco</h2>
-                    <p class="subtitle">Hitung estimasi kelulusan hidup (SR) dari pakan harian, cek anco, total pakan habis &amp; sampling berat per ekor.</p>
-                    <div class="form-group">
-                        <label for="sr-tebar">Tebar Awal Benur (Ekor)</label>
-                        <input type="number" id="sr-tebar" value="50000" oninput="hitungAsumsiSR()">
-                    </div>
-                    <div class="form-group">
-                        <label for="sr-pakan-hari">Pakan yang Habis per Hari (Kg)</label>
-                        <input type="number" step="0.1" id="sr-pakan-hari" value="25" oninput="hitungAsumsiSR()">
-                    </div>
-                    <div class="form-group">
-                        <label for="sr-frek">Jumlah Porsi / Frekuensi Pakan per Hari (Kali)</label>
-                        <input type="number" id="sr-frek" value="4" min="1" max="10" oninput="hitungAsumsiSR()">
-                    </div>
-                    <div class="form-group">
-                        <label for="sr-porsi-anco">Porsi Pakan di Anco (% dari Pakan/Porsi)</label>
-                        <input type="number" step="0.1" id="sr-porsi-anco" value="1" oninput="hitungAsumsiSR()">
-                    </div>
-                    <div class="form-group">
-                        <label for="sr-sisa-anco">Sisa Pakan di Cek Anco (%)</label>
-                        <select id="sr-sisa-anco" onchange="hitungAsumsiSR()">
-                            <option value="0">0% - Habis Bersih</option>
-                            <option value="5">5% - Sisa Sangat Sedikit</option>
-                            <option value="10">10% - Sisa Sedikit</option>
-                            <option value="20">20% - Sisa Sedang</option>
-                            <option value="30">30%+ - Sisa Banyak</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="sr-fr">Asumsi Feeding Rate / FR (%) <span style="color:#22d3ee;font-size:11px;">(Otomatis/Manual)</span></label>
-                        <input type="number" step="0.1" id="sr-fr" value="3.5" oninput="hitungAsumsiSR()">
-                    </div>
-                    <div class="form-group">
-                        <label for="sr-total-pakan">Total Pakan yang Sudah Habis (Kg)</label>
-                        <input type="number" step="0.1" id="sr-total-pakan" value="500" oninput="hitungAsumsiSR()">
-                    </div>
-                    <div class="form-group" style="margin-bottom:0;">
-                        <label for="sr-abw">Berat per Ekor dari Sampling / ABW (gram)</label>
-                        <input type="number" step="0.1" id="sr-abw" value="12.5" oninput="hitungAsumsiSR()">
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h2 style="margin-bottom:2px;">Hasil Analisis Kelulusan Hidup (SR)</h2>
-                            <p class="subtitle" style="margin-bottom:0;">Estimasi populasi hidup, biomassa kolam, FCR berjalan &amp; evaluasi anco.</p>
-                        </div>
-                        <span id="sr-badge" class="badge badge-ok">SR Bagus</span>
-                    </div>
-
-                    <div class="mini-grid">
-                        <div class="mini-card">
-                            <span>Asumsi SR (Kelulusan Hidup)</span>
-                            <strong id="res-sr-persen" class="text-green">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Est. Populasi Hidup</span>
-                            <strong id="res-sr-populasi" class="text-cyan">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Est. Mortalitas / Kematian</span>
-                            <strong id="res-sr-mati" class="text-rose">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Est. Biomassa Kolam</span>
-                            <strong id="res-sr-bio">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Asumsi FCR Berjalan</span>
-                            <strong id="res-sr-fcr" class="text-amber">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Size Udang Sampling</span>
-                            <strong id="res-sr-size" class="text-cyan">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Pakan / Porsi Pemberian</span>
-                            <strong id="res-sr-porsi">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Takaran Pakan di Anco</span>
-                            <strong id="res-sr-gram-anco" class="text-amber">-</strong>
-                        </div>
-                        <div class="mini-card">
-                            <span>Pakan Efektif Termakan</span>
-                            <strong id="res-sr-efektif" class="text-green">-</strong>
-                        </div>
-                    </div>
-
-                    <div id="sr-rekomendasi" class="rekom-box"></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer (Dipulihkan) -->
-    <footer class="no-print">
-        *** DEVELOPER CARDS ID PURWANTO ***
-    </footer>
-
-    <!-- Modal Konfirmasi Hapus -->
-    <div id="confirm-modal" class="modal-backdrop no-print">
-        <div class="modal-box">
-            <h3>Konfirmasi Hapus</h3>
-            <p id="confirm-text">Apakah Anda yakin ingin menghapus data ini?</p>
-            <div class="modal-actions">
-                <button class="btn btn-secondary btn-sm" onclick="closeConfirmModal()">Batal</button>
-                <button class="btn btn-danger btn-sm" id="btn-confirm-yes">Ya, Hapus</button>
+                <button id="whatsapp-order-btn" onclick="sendWhatsAppOrder()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                    <i class="fab fa-whatsapp text-2xl"></i><span>Pesan Sekarang via WhatsApp</span>
+                </button>
             </div>
         </div>
     </div>
 
     <script>
-        /* =========================================================
-           0. ANIMASI LOGO & INDIKATOR JUMLAH (TIDAK BOLEH KOSONG / 0)
-           ========================================================= */
-        function syncLogoCount() {
-            const countEl = document.getElementById('logo-count');
-            const logoEl = document.getElementById('logo-anim');
-            if (!countEl || !logoEl) return;
+        const globalDescription = "Selamat datang di channel kami! Dalam video ini, kita akan membahas secara mendalam topik yang sangat menarik. Pastikan untuk menekan tombol subscribe dan nyalakan notifikasi agar tidak ketinggalan update terbaru dari kami.\nAyo kita belajar bersama dan tingkatkan skill kita ke level selanjutnya! Jangan lupa bagikan video ini jika bermanfaat.";
+        const videoData = [
+    { id: 'zC08dxToTb8', category: 'satu', title: 'youTube tanpa iklan', channel: 'Cards Id Purwanto', views: '1,2 Juta', time: '2 bln lalu', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80', description: '' },
+    { id: 'zC08dxToTb8', category: 'satu', title: 'youTube tanpa iklan', channel: 'Web Programming ID', views: '850 Rb', time: '1 bln lalu', avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150&auto=format&fit=crop&q=80', description: '' },
+    { id: '_zVRqCtMRxs', category: 'satu', title: 'youTube tanpa iklan', channel: 'Dev Indonesia', views: '500 Rb', time: '3 minggu lalu', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80', description: '' },
+    { id: '_zVRqCtMRxs', category: 'satu', title: 'youTube tanpa iklan', channel: 'Frontend Masters', views: '320 Rb', time: '5 hari lalu', avatar: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=150&auto=format&fit=crop&q=80', description: '' },
+    { id: 'g6B159pL-u0', category: 'dua', title: 'youTube tanpa iklan', channel: 'Cards Id Purwanto', views: '2,5 Juta', time: '4 bln lalu', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80', description: '' },
+    { id: 'ed8SzALpx1Q', category: 'dua', title: 'youTube tanpa iklan', channel: 'Cards Id Purwanto', views: '980 Rb', time: '2 bln lalu', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80', description: '' },
+    { id: 'M576WGiDBdQ', category: 'dua', title: 'youTube tanpa iklan', channel: 'Cards Id Purwanto', views: '1,5 Juta', time: '1 thn lalu', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80', description: '' },
+    { id: 'LDB4uaJ87e0', category: 'dua', title: 'youTube tanpa iklan', channel: 'Cards Id Purwanto', views: '750 Rb', time: '3 bln lalu', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80', description: '' }
+];
 
-            const recCount = Array.isArray(records) ? records.length : 0;
-            const modCount = Array.isArray(modalRecords) ? modalRecords.length : 0;
-            const pndCount = Array.isArray(pindahRecords) ? pindahRecords.length : 0;
-            const totalActive = recCount + modCount + pndCount;
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const playerSection = document.getElementById('video-player-section');
+        const iframe = document.getElementById('main-iframe');
+        const playingTitle = document.getElementById('playing-title');
+        const playingChannel = document.getElementById('playing-channel');
+        const playingAvatar = document.getElementById('playing-avatar');
+        const shareUrlInput = document.getElementById('share-url');
+        const defaultCategory = 'satu';
+        let activeCategory = defaultCategory;
 
-            // Pastikan jumlah selalu aktif dan tidak pernah kosong atau 0
-            const displayCount = totalActive > 0 ? totalActive : 1;
-            countEl.textContent = displayCount > 99 ? '99+' : String(displayCount);
-            logoEl.style.animationPlayState = 'running';
-            countEl.style.animationPlayState = 'running';
-            logoEl.title = `Animasi Logo Aktif • Total Data: ${displayCount}`;
-        }
+        function renderVideos(filter = activeCategory) {
+            activeCategory = filter;
+            const container = document.getElementById('video-grid');
+            if (!container) return;
+            container.innerHTML = '';
+            const filteredData = filter ? videoData.filter(v => v.category === filter) : videoData;
 
-        /* =========================================================
-           1. VISUALISASI KOLAM 3D ISOMETRIK (CANVAS 2D MURNI OFFLINE)
-           ========================================================= */
-        let canvas, ctx;
-        let rotAngle = 0.55;
-        let isDragging = false;
-        let lastX = 0;
-        let shrimpList = [];
-
-        function initPondCanvas() {
-            canvas = document.getElementById('pond-canvas');
-            ctx = canvas.getContext('2d');
-
-            for (let i = 0; i < 16; i++) {
-                shrimpList.push({
-                    angle: Math.random() * Math.PI * 2,
-                    radius: 0.25 + Math.random() * 0.6,
-                    speed: 0.008 + Math.random() * 0.015
-                });
-            }
-
-            const resize = () => {
-                const rect = canvas.parentElement.getBoundingClientRect();
-                canvas.width = rect.width * window.devicePixelRatio;
-                canvas.height = rect.height * window.devicePixelRatio;
-                ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
-            };
-            resize();
-            window.addEventListener('resize', resize);
-
-            canvas.addEventListener('mousedown', (e) => { isDragging = true; lastX = e.clientX; });
-            window.addEventListener('mouseup', () => isDragging = false);
-            window.addEventListener('mousemove', (e) => {
-                if (!isDragging) return;
-                rotAngle += (e.clientX - lastX) * 0.008;
-                lastX = e.clientX;
-            });
-
-            canvas.addEventListener('touchstart', (e) => { isDragging = true; lastX = e.touches[0].clientX; });
-            window.addEventListener('touchend', () => isDragging = false);
-            canvas.addEventListener('touchmove', (e) => {
-                if (!isDragging) return;
-                rotAngle += (e.touches[0].clientX - lastX) * 0.008;
-                lastX = e.touches[0].clientX;
-            });
-
-            drawPond();
-        }
-
-        function project3D(x, y, z, cx, cy, scale) {
-            const cos = Math.cos(rotAngle);
-            const sin = Math.sin(rotAngle);
-            const rx = x * cos - z * sin;
-            const rz = x * sin + z * cos;
-            return {
-                x: cx + rx * scale,
-                y: cy + (rz * 0.45 - y) * scale
-            };
-        }
-
-        function drawPond() {
-            const w = canvas.parentElement.clientWidth;
-            const h = canvas.parentElement.clientHeight;
-            ctx.clearRect(0, 0, w, h);
-
-            const cx = w / 2;
-            const cy = h / 2 + 18;
-            const scale = Math.min(w, h) * 0.42;
-            const t = Date.now() * 0.003;
-
-            const hw = 1.45, hd = 0.95, depth = 0.35;
-
-            const b1 = project3D(-hw, -depth, -hd, cx, cy, scale);
-            const b2 = project3D(hw, -depth, -hd, cx, cy, scale);
-            const b3 = project3D(hw, -depth, hd, cx, cy, scale);
-            const b4 = project3D(-hw, -depth, hd, cx, cy, scale);
-
-            const t1 = project3D(-hw, 0, -hd, cx, cy, scale);
-            const t2 = project3D(hw, 0, -hd, cx, cy, scale);
-            const t3 = project3D(hw, 0, hd, cx, cy, scale);
-            const t4 = project3D(-hw, 0, hd, cx, cy, scale);
-
-            const drawFace = (p1, p2, p3, p4, color) => {
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.lineTo(p3.x, p3.y);
-                ctx.lineTo(p4.x, p4.y);
-                ctx.closePath();
-                ctx.fillStyle = color;
-                ctx.fill();
-            };
-
-            drawFace(b1, b2, t2, t1, '#0f172a');
-            drawFace(b2, b3, t3, t2, '#1e293b');
-            drawFace(b3, b4, t4, t3, '#0f172a');
-            drawFace(b4, b1, t1, t4, '#1e293b');
-
-            const grad = ctx.createLinearGradient(t1.x, t1.y, t3.x, t3.y);
-            grad.addColorStop(0, 'rgba(6, 182, 212, 0.85)');
-            grad.addColorStop(1, 'rgba(14, 116, 144, 0.92)');
-            drawFace(t1, t2, t3, t4, grad);
-
-            ctx.strokeStyle = 'rgba(125, 211, 252, 0.6)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(t1.x, t1.y);
-            ctx.lineTo(t2.x, t2.y);
-            ctx.lineTo(t3.x, t3.y);
-            ctx.lineTo(t4.x, t4.y);
-            ctx.closePath();
-            ctx.stroke();
-
-            const rippleCenters = [{ x: -0.7, z: -0.35 }, { x: 0.7, z: 0.35 }];
-            rippleCenters.forEach((rc) => {
-                const p = project3D(rc.x, 0.02, rc.z, cx, cy, scale);
-                const r = 10 + ((t * 12) % 24);
-                ctx.strokeStyle = `rgba(224, 242, 254, ${1 - r / 36})`;
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.ellipse(p.x, p.y, r, r * 0.45, 0, 0, Math.PI * 2);
-                ctx.stroke();
-
-                ctx.fillStyle = '#facc15';
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
-                ctx.fill();
-            });
-
-            shrimpList.forEach(s => {
-                s.angle += s.speed;
-                const sx = Math.cos(s.angle) * s.radius * 1.1;
-                const sz = Math.sin(s.angle) * s.radius * 0.65;
-                const sp = project3D(sx, -0.05, sz, cx, cy, scale);
-                ctx.fillStyle = '#fb923c';
-                ctx.beginPath();
-                ctx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
-                ctx.fill();
-            });
-
-            if (!isDragging) rotAngle += 0.002;
-            requestAnimationFrame(drawPond);
-        }
-
-        /* =========================================================
-           2. MANAJEMEN CATATAN OFFLINE (LOCALSTORAGE)
-           ========================================================= */
-        const STORAGE_KEY = 'aquavaname_3d_records';
-        let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
-            { id: 1, tanggal: '2026-12-01', kategori: 'Tebar', kolam: 'Kolam A1', jumlah: 50000, ket: 'Benur PL-10 SPF' },
-            { id: 2, tanggal: '2026-12-15', kategori: 'Pakan', kolam: 'Kolam A1', jumlah: 25.5, ket: 'Pakan crumble No.1' }
-        ];
-
-        function saveRecords() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-            renderRecords();
-            updateStats();
-            syncLogoCount();
-        }
-
-        function renderRecords() {
-            const tbody = document.getElementById('tbody-catatan');
-            const emptyState = document.getElementById('empty-state');
-            tbody.innerHTML = '';
-
-            if (records.length === 0) {
-                emptyState.style.display = 'block';
-                return;
-            }
-            emptyState.style.display = 'none';
-
-            const sorted = [...records].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
-            sorted.forEach(item => {
-                let unit = '';
-                let badgeClass = 'badge-ok';
-                if (item.kategori === 'Pakan') { unit = ' kg'; badgeClass = 'badge-warn'; }
-                else if (item.kategori === 'Panen') { unit = ' kg'; badgeClass = 'badge-ok'; }
-                else if (item.kategori === 'Tebar') { unit = ' ekor'; badgeClass = 'badge-ok'; }
-                else if (item.kategori === 'Kualitas Air') { badgeClass = 'badge-warn'; }
-
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${item.tanggal}</td>
-                    <td><span class="badge ${badgeClass}">${item.kategori}</span></td>
-                    <td style="font-weight:600;color:#fff;">${item.kolam}</td>
-                    <td style="font-weight:600;color:#22d3ee;">${Number(item.jumlah).toLocaleString('id-ID')}${unit}</td>
-                    <td style="color:#94a3b8;">${item.ket || '-'}</td>
-                    <td class="no-print" style="text-align:center;">
-                        <button class="btn btn-danger btn-sm" onclick="confirmDelete(${item.id})" title="Hapus">Hapus</button>
-                    </td>
+            filteredData.forEach((video) => {
+                const autoThumb = `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`;
+                const originalIndex = videoData.indexOf(video);
+                container.innerHTML += `
+                    <div class="video-card cursor-pointer group" onclick="playVideoByIndex(${originalIndex})">
+                        <div class="relative aspect-video rounded-xl overflow-hidden mb-3 bg-zinc-800">
+                            <img src="${autoThumb}" onerror="this.src='https://img.youtube.com/vi/${video.id}/hqdefault.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="${video.title}">
+                        </div>
+                        <div class="flex space-x-3">
+                            <img src="${video.avatar}" class="w-9 h-9 rounded-full bg-zinc-800" alt="avatar">
+                            <div class="flex-1">
+                                <h3 class="text-sm font-semibold line-clamp-2 leading-snug mb-1 text-white">${video.title}</h3>
+                                <p class="text-xs text-zinc-400">${video.channel}</p>
+                                <p class="text-xs text-zinc-400">${video.views} • ${video.time}</p>
+                            </div>
+                        </div>
+                    </div>
                 `;
-                tbody.appendChild(tr);
             });
         }
 
-        function updateStats() {
-            let tebar = 0, pakan = 0, panen = 0;
-            records.forEach(r => {
-                if (r.kategori === 'Tebar') tebar += Number(r.jumlah) || 0;
-                if (r.kategori === 'Pakan') pakan += Number(r.jumlah) || 0;
-                if (r.kategori === 'Panen') panen += Number(r.jumlah) || 0;
-            });
+        function playVideoByIndex(index) {
+            const video = videoData[index];
+            if (!video) return;
+            playVideo(video.id, video.title, video.channel, video.avatar, video.views, video.time, video.description);
+        }
 
-            // Jika tidak ada catatan Tebar, ambil dari Padat Tebar Benur di Target Panen atau Biaya Modal Benur
-            if (tebar === 0) {
-                const tgtTebarEl = document.getElementById('tgt-tebar');
-                const tgtTebarVal = tgtTebarEl ? (Number(tgtTebarEl.value) || 0) : 0;
-                if (tgtTebarVal > 0) {
-                    tebar = tgtTebarVal;
-                } else if (Array.isArray(modalRecords)) {
-                    modalRecords.forEach(m => {
-                        if (m.kategori === 'Benur') {
-                            const match = String(m.item || '').match(/([\d.]+)\s*ekor/i);
-                            if (match) tebar += Number(match[1].replace(/\./g, '')) || 0;
-                        }
-                    });
+        function playVideo(id, title, channel, avatar, views, time, customDesc) {
+            document.body.classList.add('playing');
+            playerSection.style.display = 'block';
+            iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+            playingTitle.innerText = title;
+            playingChannel.innerText = channel;
+            playingAvatar.src = avatar;
+            document.getElementById('playing-views').innerText = `${views} ditonton`;
+            document.getElementById('playing-time').innerText = time;
+            document.getElementById('video-description').innerText = (customDesc && customDesc.trim() !== '') ? customDesc : globalDescription;
+            shareUrlInput.value = `https://youtu.be/${id}`;
+
+            if (window.innerWidth >= 1024) {
+                const mainContent = document.getElementById('main-content');
+                if (!document.getElementById('video-col')) {
+                    const videoCol = document.createElement('div');
+                    videoCol.id = "video-col"; videoCol.className = "flex-grow";
+                    const recCol = document.createElement('div');
+                    recCol.id = "rec-col"; recCol.className = "lg:w-[400px] flex-shrink-0";
+                    mainContent.classList.add('flex', 'flex-col', 'lg:flex-row', 'gap-6');
+                    videoCol.appendChild(playerSection);
+                    recCol.innerHTML = '<h3 class="font-bold mb-4 px-2">Video Terkait</h3><div id="video-grid" class="flex flex-col space-y-4"></div>';
+                    mainContent.innerHTML = '';
+                    mainContent.appendChild(videoCol);
+                    mainContent.appendChild(recCol);
+                    renderVideos(activeCategory);
                 }
             }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            toggleSidebar(false);
+        }
 
-            // Jika tidak ada catatan Pakan, hitung estimasi akumulasi pakan dari Target Panen × Target FCR
-            if (pakan === 0) {
-                const tgtPanenVal = Number(document.getElementById('tgt-panen')?.value) || 0;
-                const tgtFcrVal = Number(document.getElementById('tgt-fcr')?.value) || 0;
-                pakan = Number((tgtPanenVal * tgtFcrVal).toFixed(1));
+        function toggleDescription() {
+            const desc = document.getElementById('video-description');
+            desc.classList.toggle('collapsed');
+        }
+
+        let currentProductSlide = 0;
+        const totalProductSlides = 3;
+        let productAutoSlideInterval = null;
+
+        function setProductSlide(index) {
+            currentProductSlide = index;
+            const track = document.getElementById('product-slider-track');
+            const indicator = document.getElementById('product-slide-indicator');
+            if (track) track.style.transform = `translateX(-${currentProductSlide * 100}%)`;
+            if (indicator) indicator.innerText = `Halaman ${currentProductSlide + 1} dari ${totalProductSlides}`;
+        }
+
+        function slideProduct(direction) {
+            currentProductSlide = (currentProductSlide + direction + totalProductSlides) % totalProductSlides;
+            setProductSlide(currentProductSlide);
+            resetAutoSlide();
+        }
+
+        function startAutoSlide() {
+            if (!productAutoSlideInterval && totalProductSlides > 1) {
+                productAutoSlideInterval = setInterval(() => { slideProduct(1); }, 5000);
             }
-
-            document.getElementById('stat-tebar').innerText = tebar.toLocaleString('id-ID');
-            document.getElementById('stat-pakan').innerText = pakan.toLocaleString('id-ID') + ' kg';
-            document.getElementById('stat-panen').innerText = panen.toLocaleString('id-ID') + ' kg';
-            const targetFcrEl = document.getElementById('tgt-fcr');
-            const fallbackFcr = targetFcrEl ? (parseFloat(targetFcrEl.value) || 1.2).toFixed(2) : '1.20';
-            document.getElementById('stat-fcr').innerText = panen > 0 ? (pakan / panen).toFixed(2) : fallbackFcr;
         }
 
-        function updateFormPlaceholder() {
-            const kat = document.getElementById('inp-kategori').value;
-            const lbl = document.getElementById('lbl-jumlah');
-            if (kat === 'Tebar') lbl.innerText = 'Jumlah Benur (Ekor)';
-            else if (kat === 'Pakan' || kat === 'Panen') lbl.innerText = 'Berat (Kg)';
-            else lbl.innerText = 'Nilai Pengukuran (pH/Salinitas/DO)';
+        function resetAutoSlide() {
+            if (productAutoSlideInterval) { clearInterval(productAutoSlideInterval); productAutoSlideInterval = null; }
+            startAutoSlide();
         }
 
-        document.getElementById('form-catatan').addEventListener('submit', (e) => {
-            e.preventDefault();
-            records.push({
-                id: Date.now(),
-                tanggal: document.getElementById('inp-tanggal').value,
-                kategori: document.getElementById('inp-kategori').value,
-                kolam: document.getElementById('inp-kolam').value,
-                jumlah: parseFloat(document.getElementById('inp-jumlah').value) || 0,
-                ket: document.getElementById('inp-ket').value
+        let cartItems = [];
+        function addToCart(name, price, img) {
+            const existingIndex = cartItems.findIndex(item => item.name === name);
+            if (existingIndex > -1) cartItems[existingIndex].qty += 1;
+            else cartItems.push({ name, price, img, qty: 1 });
+            updateCartUI();
+            toggleCartModal(true);
+        }
+        function changeQty(index, delta) {
+            cartItems[index].qty += delta;
+            if (cartItems[index].qty <= 0) cartItems.splice(index, 1);
+            updateCartUI();
+        }
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const totalPriceEl = document.getElementById('cart-total-price');
+            const orderBtn = document.getElementById('whatsapp-order-btn');
+            const totalCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cartItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            if (badge) { badge.innerText = totalCount; badge.classList.toggle('hidden', totalCount === 0); }
+            if (totalPriceEl) totalPriceEl.innerText = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            if (orderBtn) orderBtn.disabled = cartItems.length === 0;
+            if (container) {
+                container.innerHTML = cartItems.length === 0
+                    ? '<div class="text-center py-8 text-zinc-400"><p class="text-xs">Keranjang belanja Anda masih kosong.</p></div>'
+                    : cartItems.map((item, i) => `
+                        <div class="flex items-center justify-between bg-zinc-800/60 p-2.5 rounded-xl border border-zinc-700/50">
+                            <div class="flex items-center space-x-3 min-w-0">
+                                <img src="${item.img}" class="w-12 h-12 rounded-lg object-cover bg-black flex-shrink-0">
+                                <div class="min-w-0">
+                                    <h4 class="text-xs font-bold text-white truncate">${item.name}</h4>
+                                    <p class="text-xs text-emerald-400 font-semibold">Rp ${item.price.toLocaleString('id-ID')}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2 flex-shrink-0">
+                                <button onclick="changeQty(${i}, -1)" class="w-6 h-6 rounded-md bg-zinc-700 hover:bg-zinc-600 text-white text-xs font-bold">-</button>
+                                <span class="text-xs font-bold text-white w-4 text-center">${item.qty}</span>
+                                <button onclick="changeQty(${i}, 1)" class="w-6 h-6 rounded-md bg-zinc-700 hover:bg-zinc-600 text-white text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+        }
+        function toggleCartModal(show) {
+            const modal = document.getElementById('cart-modal');
+            if (modal) modal.classList.toggle('active', show);
+        }
+        function sendWhatsAppOrder() {
+            if (cartItems.length === 0) return;
+            const phoneNumber = "6281234567890";
+            let message = "Halo, saya ingin memesan produk berikut dari YouTube Pembelajaran:\n\n";
+            let total = 0;
+            cartItems.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                message += `${index + 1}. *${item.name}* x${item.qty}\n   Harga: Rp ${subtotal.toLocaleString('id-ID')}\n`;
             });
-            saveRecords();
-            e.target.reset();
-            document.getElementById('inp-tanggal').valueAsDate = new Date();
-            showToast('Catatan berhasil disimpan secara offline!');
-        });
-
-        let pendingDeleteAction = null;
-        function confirmDelete(id) {
-            pendingDeleteAction = () => {
-                records = records.filter(r => r.id !== id);
-                saveRecords();
-                showToast('Catatan dihapus.');
-            };
-            document.getElementById('confirm-text').innerText = 'Yakin ingin menghapus catatan ini?';
-            document.getElementById('confirm-modal').classList.add('open');
+            message += `\n*Total Pembayaran: Rp ${total.toLocaleString('id-ID')}*`;
+            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
         }
-        function clearAllData() {
-            pendingDeleteAction = () => {
-                records = [];
-                saveRecords();
-                showToast('Semua catatan telah dibersihkan.');
-            };
-            document.getElementById('confirm-text').innerText = 'Hapus SEMUA catatan budidaya?';
-            document.getElementById('confirm-modal').classList.add('open');
-        }
-        function closeConfirmModal() {
-            document.getElementById('confirm-modal').classList.remove('open');
-            pendingDeleteAction = null;
-        }
-        document.getElementById('btn-confirm-yes').addEventListener('click', () => {
-            if (pendingDeleteAction) pendingDeleteAction();
-            closeConfirmModal();
-        });
-
-        /* =========================================================
-           3. 15 FITUR RUMUS VANAME
-           ========================================================= */
-        const formulas = [
-            { id: 'f1', title: '1. FCR (Feed Conversion Ratio)', desc: 'Total Pakan ÷ Total Biomassa Panen', inputs: [{ label: 'Total Pakan (kg)', val: 1500 }, { label: 'Biomassa Panen (kg)', val: 1200 }], calc: (v) => (v[1] > 0 ? (v[0] / v[1]).toFixed(2) : 0) + ' (Ideal < 1.3)' },
-            { id: 'f2', title: '2. SR (Survival Rate / Sintasan)', desc: '(Populasi Akhir ÷ Tebar Awal) × 100%', inputs: [{ label: 'Udang Panen (ekor)', val: 85000 }, { label: 'Tebar Awal (ekor)', val: 100000 }], calc: (v) => (v[1] > 0 ? ((v[0] / v[1]) * 100).toFixed(2) : 0) + ' %' },
-            { id: 'f3', title: '3. Biomassa Kolam (kg)', desc: '(Populasi × ABW gram) ÷ 1000', inputs: [{ label: 'Populasi (ekor)', val: 80000 }, { label: 'ABW (gram/ekor)', val: 15 }], calc: (v) => ((v[0] * v[1]) / 1000).toLocaleString('id-ID') + ' kg' },
-            { id: 'f4', title: '4. ABW (Rata-rata Berat Tubuh)', desc: 'Berat Sampel (gram) ÷ Jumlah Ekor', inputs: [{ label: 'Berat Sampel (g)', val: 500 }, { label: 'Jumlah Udang (ekor)', val: 40 }], calc: (v) => (v[1] > 0 ? (v[0] / v[1]).toFixed(2) : 0) + ' gram/ekor' },
-            { id: 'f5', title: '5. Size Udang (per Kg)', desc: '1000 ÷ ABW (gram)', inputs: [{ label: 'ABW (gram/ekor)', val: 12.5 }], calc: (v) => (v[0] > 0 ? Math.round(1000 / v[0]) : 0) + ' ekor/kg' },
-            { id: 'f6', title: '6. ADG (Pertumbuhan Harian)', desc: '(ABW Sekarang - ABW Lalu) ÷ Hari', inputs: [{ label: 'ABW Kini (g)', val: 14 }, { label: 'ABW Lalu (g)', val: 11.2 }, { label: 'Selisih Hari', val: 7 }], calc: (v) => (v[2] > 0 ? ((v[0] - v[1]) / v[2]).toFixed(2) : 0) + ' g/hari' },
-            { id: 'f7', title: '7. Padat Tebar (ekor/m²)', desc: 'Jumlah Benur ÷ Luas Kolam', inputs: [{ label: 'Jumlah Tebar (ekor)', val: 100000 }, { label: 'Luas Kolam (m²)', val: 1000 }], calc: (v) => (v[1] > 0 ? (v[0] / v[1]).toFixed(1) : 0) + ' ekor/m²' },
-            { id: 'f8', title: '8. Pakan Harian (FR %)', desc: 'Biomassa (kg) × (Feeding Rate % ÷ 100)', inputs: [{ label: 'Biomassa (kg)', val: 1200 }, { label: 'FR (%)', val: 3.5 }], calc: (v) => (v[0] * (v[1] / 100)).toFixed(2) + ' kg/hari' },
-            { id: 'f9', title: '9. Volume Air Kolam (m³)', desc: 'Panjang × Lebar × Tinggi Air', inputs: [{ label: 'Panjang (m)', val: 40 }, { label: 'Lebar (m)', val: 25 }, { label: 'Tinggi Air (m)', val: 1.2 }], calc: (v) => (v[0] * v[1] * v[2]).toLocaleString('id-ID') + ' m³' },
-            { id: 'f10', title: '10. Estimasi Kebutuhan Kincir', desc: 'Target Biomassa ÷ 500 kg per HP', inputs: [{ label: 'Target Biomassa (kg)', val: 3000 }, { label: 'Kapasitas (kg/HP)', val: 500 }], calc: (v) => (v[1] > 0 ? Math.ceil(v[0] / v[1]) : 0) + ' HP (Kincir)' },
-            { id: 'f11', title: '11. Dosis Kapur / Probiotik', desc: 'Volume Air (m³) × Dosis (ppm)', inputs: [{ label: 'Volume Air (m³)', val: 1200 }, { label: 'Dosis (ppm/g per m³)', val: 10 }], calc: (v) => ((v[0] * v[1]) / 1000).toFixed(2) + ' kg' },
-            { id: 'f12', title: '12. Estimasi Populasi (Anco)', desc: 'Biomassa ÷ ABW', inputs: [{ label: 'Biomassa Estimasi (kg)', val: 1000 }, { label: 'ABW (gram)', val: 10 }], calc: (v) => (v[1] > 0 ? Math.round((v[0] * 1000) / v[1]).toLocaleString('id-ID') : 0) + ' ekor' },
-            { id: 'f13', title: '13. Estimasi Omzet Panen (Rp)', desc: 'Berat Panen (kg) × Harga Jual/kg', inputs: [{ label: 'Berat Panen (kg)', val: 1200 }, { label: 'Harga/kg (Rp)', val: 65000 }], calc: (v) => 'Rp ' + (v[0] * v[1]).toLocaleString('id-ID') },
-            { id: 'f14', title: '14. HPP per Kg Udang (Rp)', desc: 'Total Biaya Produksi ÷ Berat Panen', inputs: [{ label: 'Total Biaya (Rp)', val: 52000000 }, { label: 'Berat Panen (kg)', val: 1200 }], calc: (v) => 'Rp ' + (v[1] > 0 ? Math.round(v[0] / v[1]).toLocaleString('id-ID') : 0) + ' /kg' },
-            { id: 'f15', title: '15. Estimasi Laba Bersih (Rp)', desc: 'Omzet Panen - Total Biaya Produksi', inputs: [{ label: 'Omzet (Rp)', val: 78000000 }, { label: 'Total Biaya (Rp)', val: 52000000 }], calc: (v) => 'Rp ' + (v[0] - v[1]).toLocaleString('id-ID') },
-            { id: 'f16', title: '16. ROI (Return on Investment)', desc: '(Laba Bersih ÷ Total Biaya) × 100%', inputs: [{ label: 'Laba Bersih (Rp)', val: 26000000 }, { label: 'Total Biaya (Rp)', val: 52000000 }], calc: (v) => (v[1] > 0 ? ((v[0] / v[1]) * 100).toFixed(2) : 0) + ' %' },
-            { id: 'f17', title: '17. BEP Panen (Break Even Point)', desc: 'Total Biaya Produksi ÷ Harga Jual/kg', inputs: [{ label: 'Total Biaya (Rp)', val: 52000000 }, { label: 'Harga/kg (Rp)', val: 65000 }], calc: (v) => (v[1] > 0 ? Math.ceil(v[0] / v[1]).toLocaleString('id-ID') : 0) + ' kg' },
-            { id: 'f18', title: '18. Pergantian Air Kolam (Water Exchange)', desc: '(Volume Ganti Air ÷ Volume Kolam) × 100%', inputs: [{ label: 'Volume Ganti (m³)', val: 240 }, { label: 'Volume Kolam (m³)', val: 1200 }], calc: (v) => (v[1] > 0 ? ((v[0] / v[1]) * 100).toFixed(1) : 0) + ' %' },
-            { id: 'f19', title: '19. Sisa Hari ke Target Size Panen', desc: '((1000 ÷ Target Size) - ABW Kini) ÷ ADG', inputs: [{ label: 'ABW Kini (g)', val: 10 }, { label: 'Target Size (ekor/kg)', val: 50 }, { label: 'ADG (g/hari)', val: 0.25 }], calc: (v) => { const tAbw = v[1] > 0 ? 1000 / v[1] : 0; const sisa = (v[2] > 0 && tAbw > v[0]) ? Math.ceil((tAbw - v[0]) / v[2]) : 0; return sisa + ' hari lagi'; } },
-            { id: 'f20', title: '20. Kepadatan Biomassa (kg/m²)', desc: 'Total Biomassa Kolam ÷ Luas Kolam', inputs: [{ label: 'Biomassa (kg)', val: 1200 }, { label: 'Luas Kolam (m²)', val: 1000 }], calc: (v) => (v[1] > 0 ? (v[0] / v[1]).toFixed(2) : 0) + ' kg/m²' },
-            { id: 'f21', title: '21. Porsi Pakan per Pemberian', desc: 'Pakan Harian (kg) ÷ Frekuensi Pakan', inputs: [{ label: 'Pakan Harian (kg)', val: 40 }, { label: 'Frekuensi (kali/hari)', val: 4 }], calc: (v) => (v[1] > 0 ? (v[0] / v[1]).toFixed(2) : 0) + ' kg / pemberian' },
-            { id: 'f22', title: '22. Target Sampel Mingguan (g/mgg)', desc: '(Target ABW - ABW Kini) ÷ Jumlah Minggu', inputs: [{ label: 'Target ABW (g)', val: 20 }, { label: 'ABW Kini (g)', val: 10 }, { label: 'Sisa Waktu (Minggu)', val: 5 }], calc: (v) => (v[2] > 0 ? ((v[0] - v[1]) / v[2]).toFixed(2) : 0) + ' g/minggu' },
-            { id: 'f23', title: '23. Estimasi Mortalitas / Kematian (ekor)', desc: 'Tebar Awal - (Tebar Awal × SR %)', inputs: [{ label: 'Tebar Awal (ekor)', val: 50000 }, { label: 'SR (%)', val: 85 }], calc: (v) => Math.round(v[0] - (v[0] * (v[1] / 100))).toLocaleString('id-ID') + ' ekor' },
-            { id: 'f24', title: '24. Konversi ABW ke Size & Estimasi Harga', desc: 'Hitung Size & Referensi Harga/kg dari ABW (g)', inputs: [{ label: 'ABW (gram/ekor)', val: 16.5 }], calc: (v) => { const sz = v[0] > 0 ? Math.round(1000 / v[0]) : 0; let h = 45000; if (sz <= 30) h = 88000; else if (sz <= 40) h = 78000; else if (sz <= 50) h = 68000; else if (sz <= 60) h = 62000; else if (sz <= 70) h = 57000; else if (sz <= 80) h = 52000; else if (sz <= 100) h = 47000; return sz > 0 ? `Size ${sz} (~Rp ${h.toLocaleString('id-ID')}/kg)` : '-'; } }
-        ];
-
-        function renderFormulas() {
-            const grid = document.getElementById('formulas-grid');
-            grid.innerHTML = '';
-            formulas.forEach(f => {
-                const inputsHtml = f.inputs.map((inp, idx) => `
-                    <div class="form-group" style="margin-bottom:8px;">
-                        <label>${inp.label}</label>
-                        <input type="number" step="any" id="${f.id}-${idx}" value="${inp.val}" oninput="calcFormula('${f.id}')">
-                    </div>
-                `).join('');
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.innerHTML = `
-                    <h2 style="color:#22d3ee;font-size:14px;">${f.title}</h2>
-                    <p class="subtitle" style="margin-bottom:10px;">${f.desc}</p>
-                    ${inputsHtml}
-                    <div class="formula-result">
-                        <span>Hasil Perhitungan</span>
-                        <strong id="res-${f.id}"></strong>
-                    </div>
-                `;
-                grid.appendChild(card);
-                calcFormula(f.id);
-            });
-        }
-
-        function calcFormula(id) {
-            const f = formulas.find(x => x.id === id);
-            const vals = f.inputs.map((_, idx) => parseFloat(document.getElementById(`${id}-${idx}`).value) || 0);
-            document.getElementById(`res-${id}`).innerText = f.calc(vals);
-        }
-
-        /* =========================================================
-           4. SIMULASI TARGET PANEN, TAB, FULLSCREEN & PDF
-           ========================================================= */
-        let lastEstimasiOmzet = 0;
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            const map = { 'tab-target': 'nav-target', 'tab-catatan': 'nav-catatan', 'tab-rumus': 'nav-rumus', 'tab-modal': 'nav-modal', 'tab-pindah': 'nav-pindah', 'tab-sr': 'nav-sr' };
-            document.getElementById(map[tabId]).classList.add('active');
-        }
-
-        function hitungTarget() {
-            const targetPanen = parseFloat(document.getElementById('tgt-panen').value) || 0;
-            const tebar = parseFloat(document.getElementById('tgt-tebar').value) || 1;
-            const doc = parseFloat(document.getElementById('tgt-doc').value) || 1;
-            const sr = parseFloat(document.getElementById('tgt-sr').value) || 1;
-            const fcr = parseFloat(document.getElementById('tgt-fcr').value) || 1;
-
-            const populasiPanen = tebar * (sr / 100);
-            const abw = populasiPanen > 0 ? (targetPanen * 1000) / populasiPanen : 0;
-            const size = abw > 0 ? Math.round(1000 / abw) : 0;
-            const adg = doc > 0 ? abw / doc : 0;
-            const totalPakan = targetPanen * fcr;
-            const pakanPerHari = doc > 0 ? totalPakan / doc : 0;
-            const kincirHP = Math.max(1, Math.ceil(targetPanen / 500));
-
-            document.getElementById('res-tgt-size').innerText = `Size ${size}`;
-            document.getElementById('res-tgt-abw').innerText = `${abw.toFixed(1)} g`;
-            document.getElementById('res-tgt-adg').innerText = `${adg.toFixed(2)} g/hr`;
-            document.getElementById('res-tgt-pakan').innerText = `${Math.round(totalPakan).toLocaleString('id-ID')} kg`;
-            document.getElementById('res-tgt-pakan-hari').innerText = `${pakanPerHari.toFixed(1)} kg/hr`;
-            document.getElementById('res-tgt-kincir').innerText = `${kincirHP} HP`;
-
-            const badge = document.getElementById('tgt-badge');
-            const rekom = document.getElementById('tgt-rekomendasi');
-
-            if (adg > 0.35) {
-                badge.className = 'badge badge-danger';
-                badge.innerText = 'Sangat Berat / Tidak Realistis';
-                rekom.innerHTML = `<strong class="text-rose">Peringatan:</strong> Untuk mencapai <strong>${targetPanen.toLocaleString('id-ID')} kg</strong> dalam <strong>${doc} hari</strong> dari <strong>${tebar.toLocaleString('id-ID')} ekor</strong> (SR ${sr}%), udang wajib tumbuh <strong>${adg.toFixed(2)} g/hari</strong> hingga <strong>Size ${size}</strong>.<br><strong class="text-cyan">Saran Perubahan:</strong> Tambah padat tebar menjadi sekitar <strong>${Math.ceil(tebar * (adg / 0.28)).toLocaleString('id-ID')} ekor</strong>, atau perpanjang usia panen menjadi sekitar <strong>${Math.ceil(abw / 0.25)} hari</strong>.`;
-            } else if (adg >= 0.25) {
-                badge.className = 'badge badge-warn';
-                badge.innerText = 'Menantang (Intensif)';
-                rekom.innerHTML = `<strong class="text-amber">Perhatian:</strong> Target ADG <strong>${adg.toFixed(2)} g/hari</strong> memerlukan manajemen pakan ketat, kualitas air stabil, dan aerasi minimal <strong>${kincirHP} HP</strong> agar mencapai <strong>Size ${size}</strong> di usia ${doc} hari.`;
+        function toggleSidebar(force) {
+            const isOpening = typeof force === 'boolean' ? force : !sidebar.classList.contains('open');
+            if (window.innerWidth < 768) {
+                sidebar.classList.toggle('open', isOpening);
+                overlay.classList.toggle('active', isOpening);
+                document.body.style.overflow = isOpening ? 'hidden' : 'auto';
             } else {
-                badge.className = 'badge badge-ok';
-                badge.innerText = 'Realistis';
-                rekom.innerHTML = `<strong class="text-green">Bagus!</strong> Target <strong>${targetPanen.toLocaleString('id-ID')} kg</strong> di usia <strong>${doc} hari</strong> dengan ADG <strong>${adg.toFixed(2)} g/hari</strong> (<strong>Size ${size}</strong>) sangat realistis dicapai dengan FCR <strong>${fcr}</strong>.`;
-            }
-
-            const frek = Math.max(1, parseInt(document.getElementById('tgt-frek').value) || 4);
-            const porsiPerKali = pakanPerHari / frek;
-            const adgMinggu = adg * 7;
-
-            let hargaAuto = 45000;
-            if (size <= 30) hargaAuto = 88000;
-            else if (size <= 40) hargaAuto = 78000;
-            else if (size <= 50) hargaAuto = 68000;
-            else if (size <= 60) hargaAuto = 62000;
-            else if (size <= 70) hargaAuto = 57000;
-            else if (size <= 80) hargaAuto = 52000;
-            else if (size <= 100) hargaAuto = 47000;
-
-            const hargaInput = parseFloat(document.getElementById('tgt-harga').value) || 0;
-            const hargaDipakai = hargaInput > 0 ? hargaInput : hargaAuto;
-            const estimasiOmzet = targetPanen * hargaDipakai;
-            lastEstimasiOmzet = estimasiOmzet;
-
-            document.getElementById('lbl-harga-auto').innerText = hargaInput > 0
-                ? `(Manual • Ref. Size ${size}: Rp ${hargaAuto.toLocaleString('id-ID')})`
-                : `(Auto Size ${size}: Rp ${hargaAuto.toLocaleString('id-ID')}/kg)`;
-            document.getElementById('res-tgt-porsi').innerText = `${porsiPerKali.toFixed(2)} kg × ${frek}`;
-            document.getElementById('res-tgt-adg-minggu').innerText = `+${adgMinggu.toFixed(2)} g/mgg`;
-            document.getElementById('res-tgt-omzet').innerText = `Rp ${Math.round(estimasiOmzet).toLocaleString('id-ID')}`;
-
-            const tbodySampling = document.getElementById('tbody-sampling');
-            tbodySampling.innerHTML = '';
-            const totalMinggu = Math.max(1, Math.ceil(doc / 7));
-            for (let m = 1; m <= totalMinggu; m++) {
-                const hari = Math.min(m * 7, doc);
-                const abwM = adg * hari;
-                const sizeM = abwM > 0 ? Math.round(1000 / abwM) : 0;
-                const srM = 100 - ((100 - sr) * (hari / doc));
-                const bioM = (tebar * (srM / 100) * abwM) / 1000;
-                let frM = 4.5;
-                if (abwM < 3) frM = 7.0;
-                else if (abwM < 6) frM = 5.5;
-                else if (abwM < 10) frM = 4.5;
-                else if (abwM < 15) frM = 3.5;
-                else frM = 2.8;
-                const fcrScale = fcr / 1.2;
-                const pakanHariM = bioM * (frM / 100) * fcrScale;
-                const pakanPorsiM = pakanHariM / frek;
-
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>Minggu ${m} (DOC ${hari})</td>
-                    <td style="color:#34d399;font-weight:600;">${abwM.toFixed(2)} g</td>
-                    <td style="color:#22d3ee;">Size ${sizeM}</td>
-                    <td>${bioM.toFixed(1)} kg</td>
-                    <td>${pakanHariM.toFixed(2)} kg</td>
-                    <td style="font-weight:600;color:#fbbf24;">${pakanPorsiM.toFixed(2)} kg</td>
-                `;
-                tbodySampling.appendChild(tr);
-            }
-
-            if (typeof renderModalSummary === 'function') renderModalSummary();
-            if (typeof updateStats === 'function') updateStats();
-        }
-
-        function exportToPDF() {
-            document.getElementById('print-date').innerText = 'Dicetak pada: ' + new Date().toLocaleString('id-ID');
-            window.print();
-        }
-
-        function toggleFullscreen() {
-            const btn = document.getElementById('btn-fullscreen');
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {});
-                btn.innerText = '⛶ Keluar Penuh';
-            } else {
-                document.exitFullscreen().catch(() => {});
-                btn.innerText = '⛶ Layar Penuh';
+                const main = document.getElementById('main-content');
+                sidebar.classList.toggle('w-60'); sidebar.classList.toggle('w-20'); sidebar.classList.toggle('hide-text');
+                main.classList.toggle('md:ml-60'); main.classList.toggle('md:ml-20');
             }
         }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.innerText = msg;
-            toast.style.display = 'block';
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.style.display = 'none';
-            }, 2600);
+        document.getElementById('menu-btn').addEventListener('click', () => toggleSidebar());
+        overlay.addEventListener('click', () => toggleSidebar(false));
+        function searchYouTube() {
+            const input = document.getElementById('search-input');
+            if (!input) return;
+            const query = input.value.trim();
+            if (!query) return;
+            window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, '_blank');
         }
-
-        /* =========================================================
-           5. FITUR BARU: POTONGAN BIAYA MODAL (LOCALSTORAGE)
-           ========================================================= */
-        const MODAL_KEY = 'aquavaname_3d_modal';
-        let modalRecords = JSON.parse(localStorage.getItem(MODAL_KEY)) || [
-            { id: 101, tanggal: '2026-12-01', kategori: 'Benur', item: 'Benur PL-10 SPF (50.000 ekor)', biaya: 2500000 },
-            { id: 102, tanggal: '2026-12-10', kategori: 'Pakan', item: 'Pakan Starter & Grower', biaya: 18000000 },
-            { id: 103, tanggal: '2026-12-12', kategori: 'Obat-obatan', item: 'Probiotik, Kapur & Vitamin', biaya: 1500000 }
-        ];
-
-        function saveModalRecords() {
-            localStorage.setItem(MODAL_KEY, JSON.stringify(modalRecords));
-            renderModalRecords();
-            updateStats();
-            syncLogoCount();
-        }
-
-        function renderModalSummary() {
-            let total = 0, pakan = 0, benur = 0, obat = 0;
-            modalRecords.forEach(m => {
-                const b = Number(m.biaya) || 0;
-                total += b;
-                if (m.kategori === 'Pakan') pakan += b;
-                if (m.kategori === 'Benur') benur += b;
-                if (m.kategori === 'Obat-obatan') obat += b;
-            });
-            const omzet = lastEstimasiOmzet || 0;
-            const laba = omzet - total;
-            const targetPanen = parseFloat(document.getElementById('tgt-panen').value) || 1;
-            const hpp = total / targetPanen;
-
-            document.getElementById('mdl-total').innerText = 'Rp ' + Math.round(total).toLocaleString('id-ID');
-            document.getElementById('mdl-omzet').innerText = 'Rp ' + Math.round(omzet).toLocaleString('id-ID');
-            const labaEl = document.getElementById('mdl-laba');
-            labaEl.innerText = 'Rp ' + Math.round(laba).toLocaleString('id-ID');
-            labaEl.className = laba >= 0 ? 'text-green' : 'text-rose';
-
-            document.getElementById('mdl-sub-pakan').innerText = 'Rp ' + Math.round(pakan).toLocaleString('id-ID');
-            document.getElementById('mdl-sub-benur').innerText = 'Rp ' + Math.round(benur).toLocaleString('id-ID');
-            document.getElementById('mdl-sub-obat').innerText = 'Rp ' + Math.round(obat).toLocaleString('id-ID');
-            document.getElementById('mdl-hpp').innerText = 'Rp ' + Math.round(hpp).toLocaleString('id-ID');
-        }
-
-        function renderModalRecords() {
-            const tbody = document.getElementById('tbody-modal');
-            const emptyState = document.getElementById('empty-modal');
-            tbody.innerHTML = '';
-
-            if (modalRecords.length === 0) {
-                emptyState.style.display = 'block';
-                renderModalSummary();
-                return;
-            }
-            emptyState.style.display = 'none';
-
-            const sorted = [...modalRecords].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
-            sorted.forEach(item => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${item.tanggal}</td>
-                    <td><span class="badge badge-warn">${item.kategori}</span></td>
-                    <td style="color:#fff;font-weight:500;">${item.item}</td>
-                    <td style="color:#fb7185;font-weight:600;">- Rp ${Number(item.biaya).toLocaleString('id-ID')}</td>
-                    <td class="no-print" style="text-align:center;">
-                        <button class="btn btn-danger btn-sm" onclick="confirmDeleteModal(${item.id})">Hapus</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-            renderModalSummary();
-        }
-
-        document.getElementById('form-modal').addEventListener('submit', (e) => {
-            e.preventDefault();
-            modalRecords.push({
-                id: Date.now(),
-                tanggal: document.getElementById('mdl-tanggal').value,
-                kategori: document.getElementById('mdl-kategori').value,
-                item: document.getElementById('mdl-item').value,
-                biaya: parseFloat(document.getElementById('mdl-biaya').value) || 0
-            });
-            saveModalRecords();
-            e.target.reset();
-            document.getElementById('mdl-tanggal').valueAsDate = new Date();
-            showToast('Biaya modal berhasil ditambahkan!');
+        document.getElementById('search-btn').addEventListener('click', searchYouTube);
+        document.getElementById('search-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') searchYouTube();
         });
-
-        function confirmDeleteModal(id) {
-            pendingDeleteAction = () => {
-                modalRecords = modalRecords.filter(m => m.id !== id);
-                saveModalRecords();
-                showToast('Data biaya modal dihapus.');
-            };
-            document.getElementById('confirm-text').innerText = 'Yakin ingin menghapus data biaya modal ini?';
-            document.getElementById('confirm-modal').classList.add('open');
-        }
-
-        function clearAllModal() {
-            pendingDeleteAction = () => {
-                modalRecords = [];
-                saveModalRecords();
-                showToast('Semua data biaya modal dibersihkan.');
-            };
-            document.getElementById('confirm-text').innerText = 'Hapus SEMUA data biaya modal?';
-            document.getElementById('confirm-modal').classList.add('open');
-        }
-
-        /* =========================================================
-           6. FITUR BARU: PINDAH UDANG ANTAR TAMBAK (LOCALSTORAGE)
-           ========================================================= */
-        const PINDAH_KEY = 'aquavaname_3d_pindah';
-        let pindahRecords = JSON.parse(localStorage.getItem(PINDAH_KEY)) || [];
-
-        function savePindahRecords() {
-            localStorage.setItem(PINDAH_KEY, JSON.stringify(pindahRecords));
-            renderPindahRecords();
-            syncLogoCount();
-        }
-
-        function previewPindah() {
-            const bio = parseFloat(document.getElementById('pnd-bio').value) || 0;
-            const abw = parseFloat(document.getElementById('pnd-abw').value) || 0;
-            const doc = parseFloat(document.getElementById('pnd-doc').value) || 0;
-            const targetAbw = parseFloat(document.getElementById('pnd-target-size').value) || 20;
-            const frek = Math.max(1, parseInt(document.getElementById('pnd-frek').value) || 4);
-
-            const estEkor = abw > 0 ? Math.round((bio * 1000) / abw) : 0;
-            const sizeKini = abw > 0 ? Math.round(1000 / abw) : 0;
-            const targetSize = targetAbw > 0 ? Math.round(1000 / targetAbw) : 0;
-            const adgRef = 0.25; // asumsi pertumbuhan rata-rata 0.25 g/hari
-            const sisaHari = targetAbw > abw ? Math.ceil((targetAbw - abw) / adgRef) : 0;
-            const docPanen = doc + sisaHari;
-            const sisaMinggu = sisaHari / 7;
-            const sampelMinggu = (sisaMinggu > 0 && targetAbw > abw) ? ((targetAbw - abw) / sisaMinggu) : 0;
-
-            const estBioPanen = (estEkor * targetAbw) / 1000;
-            const tambahanBio = Math.max(0, estBioPanen - bio);
-            const estPakanKePanen = tambahanBio * 1.2; // asumsi FCR 1.2
-            const pakanHari = sisaHari > 0 ? estPakanKePanen / sisaHari : 0;
-            const porsiPerKali = pakanHari / frek;
-
-            document.getElementById('prev-pnd-ekor').innerText = `${estEkor.toLocaleString('id-ID')} ekor`;
-            document.getElementById('prev-pnd-size').innerText = sizeKini > 0 ? `Size ${sizeKini}` : '-';
-            document.getElementById('prev-pnd-sisa').innerText = `${sisaHari} hari`;
-            document.getElementById('prev-pnd-doc-panen').innerText = `${docPanen}`;
-            document.getElementById('prev-pnd-pakan').innerText = `${estPakanKePanen.toFixed(1)} kg`;
-            document.getElementById('prev-pnd-porsi').innerText = `${porsiPerKali.toFixed(2)} kg`;
-            document.getElementById('prev-pnd-sampel-mgg').innerText = `+${sampelMinggu.toFixed(2)} g/mgg`;
-            document.getElementById('prev-pnd-target-size-label').innerText = targetSize > 0 ? `Size ${targetSize}` : '-';
-        }
-
-        function renderPindahRecords() {
-            const tbody = document.getElementById('tbody-pindah');
-            const emptyState = document.getElementById('empty-pindah');
-            tbody.innerHTML = '';
-
-            let totEkor = 0, totBio = 0;
-            if (pindahRecords.length === 0) {
-                emptyState.style.display = 'block';
-                document.getElementById('pnd-tot-ekor').innerText = '0 ekor';
-                document.getElementById('pnd-tot-bio').innerText = '0 kg';
-                document.getElementById('pnd-avg-size').innerText = '-';
-                return;
-            }
-            emptyState.style.display = 'none';
-
-            const sorted = [...pindahRecords].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
-            sorted.forEach(item => {
-                const bio = item.bio !== undefined ? Number(item.bio) : ((Number(item.ekor) * Number(item.abw)) / 1000);
-                const abw = Number(item.abw) || 0;
-                const estEkor = item.ekor !== undefined ? Number(item.ekor) : (abw > 0 ? Math.round((bio * 1000) / abw) : 0);
-                const size = abw > 0 ? Math.round(1000 / abw) : 0;
-                const doc = Number(item.doc) || 0;
-                const sisaHari = Number(item.sisaHari) || 0;
-                const porsi = Number(item.porsi) || 0;
-
-                totEkor += estEkor;
-                totBio += bio;
-
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${item.tanggal}</td>
-                    <td style="font-weight:600;color:#fff;">${item.asal} <span style="color:#22d3ee;">→</span> ${item.tujuan}</td>
-                    <td style="color:#34d399;font-weight:600;">${bio.toFixed(1)} kg</td>
-                    <td style="color:#22d3ee;font-weight:600;">${estEkor.toLocaleString('id-ID')}</td>
-                    <td>${abw.toFixed(1)} g / <span style="color:#fbbf24;">S${size}</span></td>
-                    <td>DOC ${doc}</td>
-                    <td style="color:#34d399;">${sisaHari} hari</td>
-                    <td style="color:#fbbf24;font-weight:600;">${porsi.toFixed(2)} kg</td>
-                    <td style="color:#94a3b8;">${item.ket || '-'}</td>
-                    <td class="no-print" style="text-align:center;">
-                        <button class="btn btn-danger btn-sm" onclick="confirmDeletePindah(${item.id})">Hapus</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-
-            const avgAbw = totEkor > 0 ? (totBio * 1000) / totEkor : 0;
-            const avgSize = avgAbw > 0 ? Math.round(1000 / avgAbw) : 0;
-            document.getElementById('pnd-tot-ekor').innerText = totEkor.toLocaleString('id-ID') + ' ekor';
-            document.getElementById('pnd-tot-bio').innerText = totBio.toFixed(1) + ' kg';
-            document.getElementById('pnd-avg-size').innerText = avgSize > 0 ? `Size ${avgSize}` : '-';
-        }
-
-        document.getElementById('form-pindah').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const bio = parseFloat(document.getElementById('pnd-bio').value) || 0;
-            const abw = parseFloat(document.getElementById('pnd-abw').value) || 0;
-            const doc = parseFloat(document.getElementById('pnd-doc').value) || 0;
-            const targetAbw = parseFloat(document.getElementById('pnd-target-size').value) || 20;
-            const frek = Math.max(1, parseInt(document.getElementById('pnd-frek').value) || 4);
-
-            const estEkor = abw > 0 ? Math.round((bio * 1000) / abw) : 0;
-            const sisaHari = targetAbw > abw ? Math.ceil((targetAbw - abw) / 0.25) : 0;
-            const estBioPanen = (estEkor * targetAbw) / 1000;
-            const estPakan = Math.max(0, estBioPanen - bio) * 1.2;
-            const porsi = sisaHari > 0 ? (estPakan / sisaHari) / frek : 0;
-
-            pindahRecords.push({
-                id: Date.now(),
-                tanggal: document.getElementById('pnd-tanggal').value,
-                asal: document.getElementById('pnd-asal').value,
-                tujuan: document.getElementById('pnd-tujuan').value,
-                bio,
-                ekor: estEkor,
-                abw,
-                doc,
-                sisaHari,
-                porsi,
-                ket: document.getElementById('pnd-ket').value
-            });
-            savePindahRecords();
-            document.getElementById('pnd-ket').value = '';
-            showToast('Perpindahan udang antar tambak berhasil disimpan!');
+        document.getElementById('notif-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('notif-dropdown').classList.toggle('active');
+            document.getElementById('notif-count').classList.add('hidden');
         });
-
-        function confirmDeletePindah(id) {
-            pendingDeleteAction = () => {
-                pindahRecords = pindahRecords.filter(p => p.id !== id);
-                savePindahRecords();
-                showToast('Data perpindahan dihapus.');
-            };
-            document.getElementById('confirm-text').innerText = 'Yakin ingin menghapus catatan pindah udang ini?';
-            document.getElementById('confirm-modal').classList.add('open');
+        document.getElementById('share-btn').addEventListener('click', () => document.getElementById('share-modal').classList.add('active'));
+        document.getElementById('close-modal').addEventListener('click', () => document.getElementById('share-modal').classList.remove('active'));
+        function copyShareUrl() {
+            shareUrlInput.select();
+            document.execCommand('copy');
+            alert("Link berhasil disalin!");
         }
-
-        function clearAllPindah() {
-            pendingDeleteAction = () => {
-                pindahRecords = [];
-                savePindahRecords();
-                showToast('Semua data pindah udang dibersihkan.');
-            };
-            document.getElementById('confirm-text').innerText = 'Hapus SEMUA riwayat pindah udang?';
-            document.getElementById('confirm-modal').classList.add('open');
-        }
-
-        /* =========================================================
-           7. FITUR BARU: ASUMSI KELULUSAN HIDUP (SR) & CEK ANCO
-           ========================================================= */
-        function hitungAsumsiSR() {
-            const tebar = parseFloat(document.getElementById('sr-tebar').value) || 1;
-            const pakanHari = parseFloat(document.getElementById('sr-pakan-hari').value) || 0;
-            const frek = Math.max(1, parseInt(document.getElementById('sr-frek').value) || 4);
-            const porsiAncoPct = parseFloat(document.getElementById('sr-porsi-anco').value) || 1;
-            const sisaAnco = parseFloat(document.getElementById('sr-sisa-anco').value) || 0;
-            const fr = parseFloat(document.getElementById('sr-fr').value) || 3.5;
-            const totalPakan = parseFloat(document.getElementById('sr-total-pakan').value) || 0;
-            const abw = parseFloat(document.getElementById('sr-abw').value) || 1;
-
-            const porsiPerKali = pakanHari / frek;
-            const gramAnco = porsiPerKali * 1000 * (porsiAncoPct / 100);
-            const pakanEfektif = pakanHari * (1 - (sisaAnco / 100));
-
-            const estBiomassa = fr > 0 ? pakanEfektif / (fr / 100) : 0;
-            const estPopulasi = abw > 0 ? Math.round((estBiomassa * 1000) / abw) : 0;
-            const srPersen = tebar > 0 ? (estPopulasi / tebar) * 100 : 0;
-            const estMati = Math.max(0, tebar - estPopulasi);
-            const fcrBerjalan = estBiomassa > 0 ? totalPakan / estBiomassa : 0;
-            const sizeSampling = abw > 0 ? Math.round(1000 / abw) : 0;
-
-            document.getElementById('res-sr-persen').innerText = `${srPersen.toFixed(1)} %`;
-            document.getElementById('res-sr-populasi').innerText = `${estPopulasi.toLocaleString('id-ID')} ekor`;
-            document.getElementById('res-sr-mati').innerText = `${estMati.toLocaleString('id-ID')} ekor`;
-            document.getElementById('res-sr-bio').innerText = `${estBiomassa.toFixed(1)} kg`;
-            document.getElementById('res-sr-fcr').innerText = `${fcrBerjalan.toFixed(2)}`;
-            document.getElementById('res-sr-size').innerText = `Size ${sizeSampling}`;
-            document.getElementById('res-sr-porsi').innerText = `${porsiPerKali.toFixed(2)} kg × ${frek}`;
-            document.getElementById('res-sr-gram-anco').innerText = `${gramAnco.toFixed(0)} g / anco`;
-            document.getElementById('res-sr-efektif').innerText = `${pakanEfektif.toFixed(2)} kg/hr`;
-
-            const badge = document.getElementById('sr-badge');
-            const rekom = document.getElementById('sr-rekomendasi');
-
-            let saranAnco = '';
-            if (sisaAnco === 0) {
-                saranAnco = 'Pakan di anco habis bersih (0%). Nafsu makan udang sangat baik, pakan harian dapat dipertahankan atau dinaikkan bertahap 5–10%.';
-            } else if (sisaAnco <= 10) {
-                saranAnco = `Sisa pakan di anco ${sisaAnco}% (normal). Pertahankan dosis pakan harian saat ini.`;
-            } else {
-                saranAnco = `Sisa pakan di anco ${sisaAnco}% (berlebih). Segera kurangi pakan 15–30% dan periksa kualitas air (DO, pH, suhu, amonia).`;
-            }
-
-            if (srPersen >= 80) {
-                badge.className = 'badge badge-ok';
-                badge.innerText = 'SR Sangat Baik';
-                rekom.innerHTML = `<strong class="text-green">Analisis SR Bagus:</strong> Estimasi kelulusan hidup saat ini <strong>${srPersen.toFixed(1)}%</strong> (${estPopulasi.toLocaleString('id-ID')} ekor) dengan FCR berjalan <strong>${fcrBerjalan.toFixed(2)}</strong>.<br><strong class="text-cyan">Evaluasi Cek Anco:</strong> ${saranAnco}`;
-            } else if (srPersen >= 60) {
-                badge.className = 'badge badge-warn';
-                badge.innerText = 'SR Cukup (Waspada)';
-                rekom.innerHTML = `<strong class="text-amber">Perhatian:</strong> Estimasi SR berada di <strong>${srPersen.toFixed(1)}%</strong> (perkiraan susut ${estMati.toLocaleString('id-ID')} ekor) dengan FCR berjalan <strong>${fcrBerjalan.toFixed(2)}</strong>.<br><strong class="text-cyan">Evaluasi Cek Anco:</strong> ${saranAnco}`;
-            } else {
-                badge.className = 'badge badge-danger';
-                badge.innerText = 'SR Rendah (Perlu Cek)';
-                rekom.innerHTML = `<strong class="text-rose">Peringatan:</strong> Estimasi SR hanya <strong>${srPersen.toFixed(1)}%</strong>. Pastikan angka FR (%) dan hasil sampling ABW sudah akurat, atau evaluasi potensi kematian di dasar kolam.<br><strong class="text-cyan">Evaluasi Cek Anco:</strong> ${saranAnco}`;
-            }
-        }
-
-        // Inisialisasi saat halaman siap
-        window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('inp-tanggal').valueAsDate = new Date();
-            document.getElementById('mdl-tanggal').valueAsDate = new Date();
-            document.getElementById('pnd-tanggal').valueAsDate = new Date();
-            initPondCanvas();
-            renderRecords();
-            updateStats();
-            renderFormulas();
-            hitungTarget();
-            renderModalRecords();
-            previewPindah();
-            renderPindahRecords();
-            hitungAsumsiSR();
-            syncLogoCount();
-        });
+        renderVideos();
+        updateCartUI();
+        startAutoSlide();
     </script>
 </body>
 </html>
